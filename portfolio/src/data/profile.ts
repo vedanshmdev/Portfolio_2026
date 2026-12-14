@@ -5,12 +5,12 @@ export const profile: Profile = {
   name: "Vedansh Mishra",
   headline:
     "I build reliable backend systems and thoughtful developer experiences.",
-  role: "Software Engineer · Backend & Platform",
-  location: "Bangalore, India",
+  role: "Software Engineer · Backend & Full-Stack",
+  location: "Bengaluru, India",
   about: [
-    "I'm a software engineer focused on building production-grade systems with Spring Boot, Node.js, AWS, and modern web tooling. I care about clean architecture, observability, and shipping software that teams can maintain for years.",
-    "Over the past few years, I've worked on API platforms, event-driven services, and internal developer tools — always with an eye toward performance, reliability, and clear documentation.",
-    "When I'm not writing code, I'm reading about distributed systems and refining my writing. This portfolio is where I share what I'm building and learning.",
+    "I'm a software engineer at CrimsonLogic, where I own the migration of a legacy JSP monolith to React.js and Spring Boot: frontend modules, REST APIs, and the Keycloak-backed authentication that holds the hybrid system together.",
+    "Much of that work is AI-assisted. I designed GitHub Copilot agents that trace legacy execution flows, translate backend methods, and split JSP pages into React components and REST endpoints, which cut module migration turnaround by 60%.",
+    "Outside work I build developer tools and learn by shipping: ctx-bridge hands off live coding context between Claude Code and Codex CLI, RateLab visualizes rate-limiting algorithms, and GitHubfolio turns GitHub profiles into dashboards. I studied Computer Science at RGIPT (class of 2025) after qualifying IIT JEE Advanced in 2021.",
   ],
   resumeUrl: "/resume.pdf",
   email: "vedanshmdev@gmail.com",

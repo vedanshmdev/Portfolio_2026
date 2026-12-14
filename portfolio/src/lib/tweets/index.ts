@@ -1,91 +1,103 @@
+import { curatedTweets } from "@/data/tweets";
 import type { Tweet } from "@/types";
-import { tweetCatalog } from "@/lib/tweets/catalog";
 
-/**
- * Get all tweets sorted by date (newest first)
- */
-export function getAllTweets(): Tweet[] {
-  return [...tweetCatalog].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
-}
+const X_API_BASE = "https://api.x.com/2";
+export const X_USERNAME = "vedanshmdev";
+export const X_PROFILE_URL = `https://x.com/${X_USERNAME}`;
 
-/**
- * Get the latest N tweets (default: 3)
- */
-export function getLatestTweets(limit = 3): Tweet[] {
-  return getAllTweets().slice(0, limit);
-}
+/** Posts rarely change, so the X API is hit at most once a day. */
+const REVALIDATE_SECONDS = 60 * 60 * 24;
+/** The user-timeline endpoint requires max_results >= 5. */
+const FETCH_COUNT = 5;
 
-/**
- * Fetch the latest tweets from the X API
- * This is an async function that should be called from server components
- */
-export async function fetchLatestTweetsFromX(
-  limit = 3
-): Promise<Tweet[]> {
+type XPost = { id: string; text: string; created_at: string };
+
+async function xFetch<T>(path: string, token: string): Promise<T | null> {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/tweets?limit=${limit}`,
-      {
-        // Revalidate the data every 1 hour
-        next: { revalidate: 3600 },
-      }
-    );
+    const response = await fetch(`${X_API_BASE}${path}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
 
     if (!response.ok) {
-      console.error("Failed to fetch tweets from API");
-      return [];
+      console.warn(`X API ${response.status} for ${path.split("?")[0]}`);
+      return null;
     }
 
-    const data = (await response.json()) as {
-      tweets: Array<{
-        id: string;
-        text: string;
-        created_at: string;
-      }>;
-    };
-
-    // Transform X API response to our Tweet type
-    return data.tweets
-      .map((tweet) => ({
-        id: tweet.id,
-        text: tweet.text,
-        createdAt: tweet.created_at,
-        url: `https://x.com/vedanshmdev/status/${tweet.id}`,
-      }))
-      .sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
+    return (await response.json()) as T;
   } catch (error) {
-    console.error("Error fetching tweets from X API:", error);
-    return [];
+    console.warn("X API request failed:", error);
+    return null;
   }
 }
 
+function cleanText(text: string): string {
+  return text
+    .replace(/https:\/\/t\.co\/\w+/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+\n/g, "\n")
+    .trim();
+}
+
+async function resolveUserId(token: string): Promise<string | null> {
+  if (process.env.X_USER_ID) {
+    return process.env.X_USER_ID;
+  }
+
+  const user = await xFetch<{ data?: { id: string } }>(
+    `/users/by/username/${X_USERNAME}`,
+    token
+  );
+
+  return user?.data?.id ?? null;
+}
+
+async function fetchTweetsFromX(limit: number): Promise<Tweet[]> {
+  const token = process.env.X_API_TOKEN;
+
+  if (!token) {
+    return [];
+  }
+
+  const userId = await resolveUserId(token);
+
+  if (!userId) {
+    return [];
+  }
+
+  const timeline = await xFetch<{ data?: XPost[] }>(
+    `/users/${userId}/tweets?max_results=${FETCH_COUNT}&tweet.fields=created_at&exclude=replies,retweets`,
+    token
+  );
+
+  return (timeline?.data ?? [])
+    .map((post) => ({
+      id: post.id,
+      text: cleanText(post.text),
+      createdAt: post.created_at,
+      url: `${X_PROFILE_URL}/status/${post.id}`,
+    }))
+    .filter((tweet) => tweet.text.length > 0)
+    .slice(0, limit);
+}
+
 /**
- * Format a tweet's creation date as a relative time string (e.g., "2d", "1h")
+ * Latest posts from X (cached for a day), falling back to `curatedTweets`.
+ * Server-only: reads X_API_TOKEN and optional X_USER_ID.
  */
+export async function getRecentTweets(limit = 5): Promise<Tweet[]> {
+  const live = await fetchTweetsFromX(limit);
+
+  return live.length > 0 ? live : curatedTweets.slice(0, limit);
+}
+
 export function formatTweetDate(createdAt: string): string {
-  const now = new Date();
-  const tweetDate = new Date(createdAt);
-  const diffMs = now.getTime() - tweetDate.getTime();
-  
-  const seconds = Math.floor(diffMs / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
-  const weeks = Math.floor(days / 7);
-  
-  if (seconds < 60) return "now";
-  if (minutes < 60) return `${minutes}m`;
-  if (hours < 24) return `${hours}h`;
-  if (days < 7) return `${days}d`;
-  if (weeks < 4) return `${weeks}w`;
-  
-  return tweetDate.toLocaleDateString("en-US", {
+  return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
-  });
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(createdAt));
 }

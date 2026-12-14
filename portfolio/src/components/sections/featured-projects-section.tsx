@@ -16,7 +16,7 @@ export function FeaturedProjectsSection() {
       <Container className="py-20 sm:py-24">
         <SectionHeader
           title="Featured Projects"
-          description="Selected work spanning distributed systems, developer tools, and platform engineering."
+          description="Selected work spanning developer tools, backend systems, and AI-powered products."
           href="/projects"
           linkLabel="View all projects"
         />

@@ -2,7 +2,7 @@
 
 # Portfolio 2026
 
-Personal portfolio for Vedansh Mishra (software engineer, Bangalore). Meant to feel like a polished product, not a digital resume. Content matters more than effects.
+Personal portfolio for Vedansh Mishra (software engineer, Bengaluru). Meant to feel like a polished product, not a digital resume. Content matters more than effects.
 
 Specs live in `docs/` (PROJECT, PRODUCT, ARCHITECTURE, DESIGN, DECISIONS, ROADMAP). They describe the *target*; the code is currently a subset (see "Status").
 
@@ -31,16 +31,16 @@ No test suite.
 ## Layout
 
 ```
-src/app/            routes: / , /experience, /projects, /articles, /articles/[slug], /api/tweets
+src/app/            routes: / , /experience, /projects, /articles, /articles/[slug]  (empty placeholder folders exist for contact, notes, now, reading, uses)
 src/components/
   ui/               shadcn primitives (badge, button, card, separator, sheet)
   layout/           navbar, footer, site-shell
   sections/         home page sections
-  cards/            project-card, article-card, tweet-card
+  cards/            project-card, article-card, tweet-ticker
   articles/         article header, cover image, callout
   common/           container, fade-in, section-header, social-links, theme-toggle, brand-icons
   providers/        theme-provider
-src/data/           typed static data: profile, projects, experience, socials, navigation, now, articles, tweets
+src/data/           typed static data: profile, projects, experience, education, socials, navigation, now, articles, tweets
 src/lib/            articles/ (catalog + getters), tweets/, tokens/ (motion, layout), utils.ts (cn)
 src/types/index.ts  all shared types
 content/articles/   MDX article bodies
@@ -55,7 +55,7 @@ Path aliases: `@/*` -> `src/*`, `@content/*` -> `content/*`.
 - **Projects / experience / profile / socials / nav / now**: edit the typed arrays in `src/data/*.ts`.
 - **Articles**: add `content/articles/{slug}.mdx` AND append metadata to `articleCatalog` in `src/lib/articles/catalog.ts` (slug must match). Frontmatter is *not* used; the catalog is the source of truth. `[slug]` page is statically generated with `dynamicParams = false`. Import `Callout` from `@/components/articles/callout` at the top of an MDX file to use it. See `docs/CONTENT_GUIDELINES.md`.
 - Home page (`src/app/page.tsx`) composes: Hero, About, FeaturedProjects, LatestArticles, RecentOnX, CurrentFocus, ContactCta. Inner pages each have their own `layout.tsx` that wraps Navbar/Footer (the home page includes them directly).
-- Layout is intentionally narrow on desktop: `SiteShell` caps width at `--site-width: 50vw` (md and up).
+- `SiteShell` caps the page width at `--site-width: 64rem` (md and up); tune it in `globals.css`.
 
 ## Conventions
 
@@ -87,16 +87,16 @@ Removed: TinaCMS / `/admin` (conflicted with the static-content decision).
 
 Built: home, `/experience`, `/projects` (list only), `/articles` + article pages with JSON-LD/OG metadata, theme toggle, mobile sheet nav.
 
-Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, per-project pages, search / command palette, reading progress, sitemap/robots, analytics, AI chat, guestbook, terminal mode. `docs/ROADMAP.md` checkboxes are all unchecked and stale.
+Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, per-project pages, search / command palette, reading progress, sitemap/robots, analytics, AI chat, guestbook, terminal mode.
 
 ## Known issues / gotchas
 
 `tsc`, `eslint` and `next build` are all clean as of 2026-12-14.
 
 - `profile.siteUrl` comes from `src/lib/site-url.ts`: `NEXT_PUBLIC_SITE_URL` -> `VERCEL_PROJECT_PRODUCTION_URL` -> `http://localhost:3000`. **Set `NEXT_PUBLIC_SITE_URL` in Vercel if using a custom domain**, otherwise canonical/OG/JSON-LD use the `*.vercel.app` host (or localhost if built elsewhere).
-- "Recent on X" renders a static link card. The live-feed code (`/api/tweets`, `lib/tweets`, `tweet-card.tsx`, `data/tweets.ts`) is kept but unused; see `docs/RECENT_ON_X_SETUP.md`. The X API timeline endpoint needs `max_results >= 5` and may need a paid tier. Old duplicate docs are in `docs/archive/`.
-- Placeholder-quality copy: `profile.about`, `now.ts`, and the four sample articles are generic. Experience and projects are real.
-- Contact is a `mailto:` link only (navbar + CTA). `/contact` and `/now` don't exist yet, so nothing links to them; re-add links when those pages are built.
+- **Recent on X**: `RecentOnXSection` (async server component) calls `getRecentTweets()` in `src/lib/tweets/index.ts`, which fetches the X API v2 directly with `next: { revalidate: 86400 }` (1 day), then falls back to `curatedTweets` in `src/data/tweets.ts`, then to a plain profile link card. `TweetTicker` is a client component: CSS bottom-to-top ticker (`.ticker-*` in `globals.css`), pauses on hover/focus and via a Pause button, static list under `prefers-reduced-motion` or with fewer than 3 posts. Env: `X_API_TOKEN` (bearer), optional `X_USER_ID` (skips one lookup). X API is **pay-per-use**; a 402 "credits depleted" response just triggers the fallback. A failed fetch during ISR can leave the fallback in place until the next daily revalidation or redeploy. Setup notes: `docs/RECENT_ON_X_SETUP.md` (older docs in `docs/archive/` are outdated).
+- Placeholder-quality copy: `now.ts` and the four sample articles are generic (articles are intentionally kept as samples). `profile.about`, experience and projects come from the resume (Dec 2026). Backend focus in `headline`/`role` is intentional (the owner enjoys backend systems).
+- Contact is a `mailto:` link only (navbar + CTA). `/contact` and `/now` are empty folders, so nothing links to them; add links when those pages are built.
 - `next.config.ts` pins `turbopack.root` because a stray `package-lock.json` exists in the user's home folder.
 - `.env.local` holds a real X token — never print or commit it. `.env.example` is un-ignored and safe to commit.
 - Git: repo root is `Portfolio_2026/` (one level above this folder), one commit on `main`, remote `origin` = github.com/vedanshmdev/Portfolio_2026. Most work is uncommitted.

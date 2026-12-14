@@ -18,6 +18,7 @@ export const projects: Project[] = [
       "Interactive API rate-limiting simulator and visualizer. Implements Token Bucket, Leaky Bucket, Fixed Window, Sliding Window Log, and Sliding Window Counter, using atomic Redis Lua scripts to avoid race conditions under high concurrency, with real-time views of allowed vs. throttled (429) traffic.",
     technologies: ["React.js", "Spring Boot", "Redis", "Docker"],
     imageGradient: "from-rose-600/80 to-orange-900/90",
+    image: "/rateLab.png",
     githubUrl: "https://github.com/vedanshmdev/RateLab",
     liveUrl: "https://ratelab.vercel.app/",
     featured: true,

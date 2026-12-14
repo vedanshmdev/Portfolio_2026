@@ -1,6 +1,6 @@
 # Recent on X Section - Implementation Guide
 
-> **Status:** the homepage "Recent on X" section currently renders a static link card to the X profile. The live-feed code (`src/app/api/tweets/route.ts`, `src/lib/tweets`, `src/components/cards/tweet-card.tsx`) is kept but not wired into the UI. Re-enable it by making `recent-on-x-section.tsx` an async server component that calls `fetchLatestTweetsFromX()`. Note the X API user-timeline endpoint requires `max_results` of at least 5 and may need a paid API tier.
+> **Status (2026-12-14):** the homepage "Recent on X" section is live. It fetches your latest posts server-side from the X API (cached 1 day via ISR), shows them in a bottom-to-top ticker, and falls back to `curatedTweets` in `src/data/tweets.ts`, then to a profile link card. Needs `X_API_TOKEN` (bearer token; X API is pay-per-use, so add credits at console.x.com). Optional `X_USER_ID` saves one request per refresh. The sections below describe the original design and are partly outdated (the `/api/tweets` route no longer exists).
 
 ## Overview
 

@@ -1,0 +1,46 @@
+I spend most of my time in Java services, but portfolio and internal tools pulled me into **Next.js App Router**. React Server Components (RSC) were the steepest learning curve — not because the API is huge, but because the mental model inverts what client-heavy SPAs teach you.
+
+## Server Components by default
+
+In the App Router, files in `app/` are Server Components unless marked with `"use client"`. That means:
+
+- Data fetching can happen **next to the markup** with no `useEffect` waterfall
+- Secrets stay on the server — only serialized props cross the wire
+- JavaScript shipped to the browser shrinks when interactivity is isolated
+
+Think of RSC as **HTML with composability**, not as a replacement for every React pattern you know.
+
+## Where client components still win
+
+Reach for `"use client"` when you need:
+
+- `useState`, `useEffect`, or browser APIs
+- Event handlers (`onClick`, drag-and-drop)
+- Third-party widgets that assume `window`
+
+A useful rule: push client boundaries **as far down the tree as possible**. The layout stays server-rendered; the theme toggle or sheet menu becomes a small island.
+
+## Data loading patterns
+
+```tsx
+export default async function ArticlesPage() {
+  const articles = getAllArticles();
+  return <ArticleList articles={articles} />;
+}
+```
+
+No loading spinner boilerplate for the happy path — pair with `loading.tsx` or Suspense boundaries for slower IO.
+
+## MDX and content
+
+This site stores articles as **MDX files** in `content/articles/`. Each post exports `articleMeta` and renders through a dynamic route. That gives you markdown ergonomics with React components for callouts, images, and diagrams — without a CMS.
+
+## Trade-offs to respect
+
+- **Caching semantics** changed in Next.js 15+ — read `fetch` cache options and route segment config deliberately
+- **Serialization**: props to client components must be JSON-serializable
+- **Debugging** spans server and client — learn to read both terminal and browser consoles
+
+## Bottom line
+
+RSC are not hype; they are a way to keep UI fast while treating the server as a first-class participant. Backend engineers already think in request lifecycles — RSC just lets you render in that same pass.

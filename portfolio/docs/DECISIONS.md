@@ -83,3 +83,27 @@ Minimal backend.
 Lower hosting cost.
 
 Future AI features can be added without changing the core architecture.
+---
+
+## 2026-12-14
+
+### Decision
+
+Remove TinaCMS (`/admin`, `tina/`, `tinacms` deps).
+
+### Reason
+
+Contradicts the static-content decision and the "not a CMS" non-goal.
+The integration never compiled against the installed version.
+
+---
+
+## 2026-12-14
+
+### Decision
+
+Use Newsreader (body) and Instrument Serif (headings) instead of Geist.
+
+### Reason
+
+Editorial, typography-first look that matches the calm, content-first goal.

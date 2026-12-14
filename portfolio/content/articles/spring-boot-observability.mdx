@@ -1,0 +1,80 @@
+import { Callout } from "@/components/articles/callout";
+
+Most teams treat observability as something you bolt on before a launch. In practice, the useful signal is whatever you can **correlate** when a customer report lands in Slack at 2 a.m. That means your logs, metrics, and traces should tell the same story — starting from a single `traceId` on the request.
+
+## Start with structured logs
+
+Plain text logs are fine on a laptop. In production they become expensive noise. Switch to JSON logs early so you can filter by `service`, `environment`, and `traceId` without regex archaeology.
+
+```yaml
+logging:
+  pattern:
+    console: "%clr(%d{ISO8601}){faint} %clr(%5p) %clr(${PID}){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n"
+  level:
+    root: INFO
+    com.vedansh: DEBUG
+```
+
+In application code, prefer a small wrapper over scattering field names:
+
+```java
+log.info("payment_settlement_started",
+    kv("orderId", orderId),
+    kv("amount", amount),
+    kv("traceId", tracer.currentSpan().context().traceId()));
+```
+
+<Callout title="Design tip" variant="tip">
+  Name log events in **`snake_case`** (`payment_settlement_failed`) instead of sentence fragments. Event names become your informal schema — treat them like API endpoints.
+</Callout>
+
+## Metrics that answer questions
+
+Avoid metric soup. Pick a handful of **golden signals** per service: rate, errors, duration, and one domain-specific counter (for example `settlements_processed_total`).
+
+Spring Boot 3 ships Micrometer; expose Prometheus format and chart:
+
+- `http.server.requests` — latency percentiles by route
+- Custom timers around external calls (`payment_gateway_latency`)
+- Business counters with low-cardinality tags only (`region`, `status`)
+
+Never put unbounded values in labels. User IDs and order IDs belong in **logs and traces**, not metric tags.
+
+## Tracing across service boundaries
+
+When a request fans out to three internal APIs and one queue publish, logs alone will not show you where time went. Enable distributed tracing with OpenTelemetry and propagate context on:
+
+1. Incoming HTTP (W3C `traceparent` header)
+2. Outgoing `RestTemplate` / `WebClient` calls
+3. Kafka producers and consumers (record headers)
+
+```properties
+management.tracing.sampling.probability=1.0
+management.otlp.tracing.endpoint=http://localhost:4318/v1/traces
+```
+
+Use **lower sampling in production** (for example `0.1`) once volume grows, but keep error spans at 100% if your exporter supports tail-based sampling.
+
+## Tie it together in AWS
+
+A setup that has worked well for me on AWS:
+
+| Signal | Tooling | Notes |
+| --- | --- | --- |
+| Logs | CloudWatch Logs + JSON | Subscription filter to OpenSearch for search-heavy teams |
+| Metrics | Amazon Managed Prometheus or CloudWatch EMF | EMF is great when you already emit structured logs |
+| Traces | ADOT collector → X-Ray or OTLP backend | Run the collector as a sidecar in ECS/EKS |
+
+<Callout variant="note">
+  If you only do one thing this sprint: add **`traceId`** to every log line and verify you can click from a slow trace span into the matching log entries.
+</Callout>
+
+## Local development workflow
+
+Run the OpenTelemetry collector locally with Docker, point Spring at `localhost:4318`, and use Grafana’s **Explore** view to validate spans before you deploy. The feedback loop is minutes instead of days.
+
+## Closing thoughts
+
+Observability is not a dashboard contest. It is the ability to answer: **what broke, for whom, and what changed?** Spring Boot gives you most of the plumbing; your job is to keep identifiers consistent and cardinality under control.
+
+When in doubt, log **`event + traceId + business id`**, chart **latency and error rate**, and trace **anything that crosses the network**. Everything else is decoration.

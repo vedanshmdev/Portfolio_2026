@@ -2,22 +2,22 @@
 
 ## Phase 1 — Foundation
 
-- [ ] Design System
-- [ ] shadcn Setup
-- [ ] Theme
-- [ ] Layout
-- [ ] Navbar
-- [ ] Footer
+- [x] Design System
+- [x] shadcn Setup
+- [x] Theme
+- [x] Layout
+- [x] Navbar
+- [x] Footer
 - [ ] SEO
 
 ---
 
 ## Phase 2 — Core Pages
 
-- [ ] Home
-- [ ] Experience
-- [ ] Projects
-- [ ] Articles
+- [x] Home
+- [x] Experience
+- [x] Projects
+- [x] Articles
 - [ ] Contact
 
 ---

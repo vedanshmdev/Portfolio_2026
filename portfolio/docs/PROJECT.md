@@ -163,7 +163,7 @@ Ways to reach me.
 
 Framework
 
-- Next.js 15
+- Next.js 16
 - TypeScript
 
 Styling
@@ -185,7 +185,7 @@ Deployment
 
 Search
 
-- Fuse.js
+- Fuse.js (planned, with Search)
 
 Theme
 

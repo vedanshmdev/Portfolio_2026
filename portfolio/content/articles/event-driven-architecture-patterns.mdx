@@ -1,0 +1,57 @@
+import { Callout } from "@/components/articles/callout";
+
+Event-driven systems feel elegant on a whiteboard and expensive in production unless you are explicit about **failure modes**. Messages duplicate, arrive out of order, and schemas change while consumers are mid-deploy. The patterns below are the ones I reach for repeatedly.
+
+## Idempotent consumers are non-negotiable
+
+At-least-once delivery is the default. Your handler will see the same event twice. Store a processed-id in a compact table (or use natural keys) and short-circuit duplicates:
+
+```sql
+INSERT INTO processed_events (event_id, processed_at)
+VALUES ($1, now())
+ON CONFLICT (event_id) DO NOTHING
+RETURNING event_id;
+```
+
+If the insert returns no row, skip side effects. This is simpler than trying to make Kafka exactly-once end-to-end.
+
+## Ordering: partition by business key
+
+Global ordering is a trap. Partition by **`customerId`**, **`orderId`**, or another entity that must stay consistent. Cross-entity workflows use sagas or process managers — not a single mega-topic.
+
+<Callout title="Operational note" variant="warning">
+  Rebalancing consumers changes partition assignment. Make handlers **stateless** except for idempotency stores so you can scale horizontally without sticky sessions.
+</Callout>
+
+## Schema evolution without downtime
+
+Use a schema registry (Avro, Protobuf, or JSON Schema with compatibility checks). Rules that have saved me pain:
+
+- Only **add** optional fields in v1 → v2 transitions
+- Never rename fields in place — add `emailAddress`, deprecate `email`
+- Consumers must **ignore unknown fields** (forward compatibility)
+
+## Dead-letter queues with context
+
+A DLQ without metadata is a graveyard. When routing failed messages, copy:
+
+- Original payload
+- `traceId` / correlation id
+- Consumer version and error stack
+- Retry count
+
+Run a weekly replay job with guardrails — not ad-hoc manual fixes.
+
+## When events beat REST
+
+Prefer events when:
+
+- Multiple teams need the same fact (`OrderPlaced`)
+- You want temporal decoupling (producer does not know consumers)
+- Peak traffic would crush synchronous chains
+
+Stick to REST or gRPC when you need an **immediate answer** or strong read-your-writes semantics on a single aggregate.
+
+## Summary
+
+Scaling event-driven architecture is less about Kafka tuning and more about **idempotency, bounded contexts, and operability**. Nail those three and the diagram on the wall might finally match reality.

@@ -28,9 +28,13 @@ Content should always be the focus.
 
 # Typography
 
-Primary Font
+Headings
 
-Geist
+Instrument Serif
+
+Body
+
+Newsreader
 
 Monospace
 

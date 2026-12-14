@@ -1,0 +1,47 @@
+Cold starts are the tax you pay for serverless elasticity. They are not a mystery — they are **initialization time**: JVM boot, framework wiring, SDK clients, and sometimes VPC ENI setup.
+
+## Measure before tuning
+
+Log two timestamps in every invocation:
+
+```javascript
+export const handler = async (event) => {
+  const started = Date.now();
+  if (!globalThis.ready) {
+    globalThis.ready = await init(); // DB pools, config, etc.
+    console.log(JSON.stringify({ coldStartMs: Date.now() - started }));
+  }
+  // ...
+};
+```
+
+Chart cold vs warm separately in CloudWatch. Optimizing without that split is guesswork.
+
+## Java-specific wins
+
+- Prefer **SnapStart** on supported runtimes (where available)
+- Trim classpath — every autoconfig module adds milliseconds
+- Reuse HTTP clients and database pools in the **execution environment**, not per invocation
+- Consider **GraalVM native** when startup dominates and deployment size is acceptable
+
+## Node and lightweight runtimes
+
+Node often wins on raw cold start, but bloated bundles erase the advantage. Use esbuild or similar, lazy-import heavy SDKs, and keep handlers thin.
+
+## VPC: necessary evil
+
+Functions in a VPC pay ENI setup cost. Mitigations:
+
+- Use **Lambda Hyperplane**-era subnets / security groups deliberately — fewer cross-AZ surprises
+- Place shared dependencies in **RDS Proxy** or data APIs to avoid connection storms after scale-out
+- If VPC is not required, **remove it**
+
+## Provisioned concurrency — last lever
+
+Provisioned concurrency buys consistent latency at a fixed cost. Use it for **user-facing synchronous paths** after code-level optimizations plateau — not as the first knob.
+
+## Practical target
+
+For internal async workers, cold starts may be irrelevant. For API Gateway + Lambda behind a mobile app, aim to keep **p95 warm latency** within your product budget and cold starts under a documented threshold with graceful UX (skeleton screens, retries).
+
+Serverless stays cost-effective when you treat cold starts as a **performance requirement**, not an surprise invoice from AWS.

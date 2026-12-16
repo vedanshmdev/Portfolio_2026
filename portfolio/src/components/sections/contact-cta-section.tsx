@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CopyEmailButton } from "@/components/common/copy-email-button";
 import { DocSection } from "@/components/common/doc-section";
 import { SpecList, type SpecItem } from "@/components/common/spec-list";
+import { features } from "@/data/features";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 
@@ -35,7 +36,11 @@ export function ContactCtaSection() {
     }));
 
   return (
-    <DocSection id="contact-heading" number="05" title="Contact">
+    <DocSection
+      id="contact"
+      number={features.articles ? "05" : "04"}
+      title="Contact"
+    >
       <div className="grid lg:grid-cols-12 lg:gap-10">
         <div className="max-w-3xl lg:col-span-9 lg:col-start-4">
           <p className="max-w-xl text-muted-foreground">

@@ -5,6 +5,7 @@ import { ArticleCoverImage } from "@/components/articles/article-cover-image";
 import { ArticleHeader } from "@/components/articles/article-header";
 import { Container } from "@/components/common/container";
 import { FadeIn } from "@/components/common/fade-in";
+import { features } from "@/data/features";
 import { profile } from "@/data/profile";
 import { articleSlugs, getArticleBySlug } from "@/lib/articles";
 
@@ -81,7 +82,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
 
-  if (!article) {
+  if (!article || !features.articles) {
     notFound();
   }
 

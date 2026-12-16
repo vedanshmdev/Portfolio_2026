@@ -8,6 +8,7 @@ import { ExperienceSnapshotSection } from "@/components/sections/experience-snap
 import { FeaturedProjectsSection } from "@/components/sections/featured-projects-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { LatestArticlesSection } from "@/components/sections/latest-articles-section";
+import { features } from "@/data/features";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -72,7 +73,7 @@ export default function HomePage() {
         <FeaturedProjectsSection />
         <ExperienceSnapshotSection />
         <AboutSection />
-        <LatestArticlesSection />
+        {features.articles ? <LatestArticlesSection /> : null}
         <ContactCtaSection />
       </main>
       <Footer />

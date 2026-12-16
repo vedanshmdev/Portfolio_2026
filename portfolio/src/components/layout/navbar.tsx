@@ -24,7 +24,10 @@ function useIsActive() {
   const pathname = usePathname();
 
   return (href: string) =>
-    href.startsWith("/") && (pathname === href || pathname.startsWith(`${href}/`));
+    href === "/"
+      ? pathname === "/"
+      : !href.includes("#") &&
+        (pathname === href || pathname.startsWith(`${href}/`));
 }
 
 export function Navbar() {
@@ -102,16 +105,14 @@ export function Navbar() {
                 className="flex flex-col border-t border-border px-4"
                 aria-label="Mobile navigation"
               >
-                {[{ label: "Home", href: "/" }, ...navigation, { label: "Resume", href: profile.resumeUrl }].map(
+                {[...navigation, { label: "Resume", href: profile.resumeUrl }].map(
                   (item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={
-                        item.href !== "/" && isActive(item.href)
-                          ? "page"
-                          : undefined
+                        isActive(item.href) ? "page" : undefined
                       }
                       className="border-b border-border py-3.5 text-base text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
                     >

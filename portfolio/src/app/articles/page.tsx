@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { ArticleRow } from "@/components/cards/article-row";
 import { Container } from "@/components/common/container";
 import { FadeIn } from "@/components/common/fade-in";
 import { PageHeader } from "@/components/common/page-header";
 import { getAllArticles } from "@/lib/articles";
+import { features } from "@/data/features";
 import { profile } from "@/data/profile";
 
 const description =
@@ -25,6 +27,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
+  if (!features.articles) {
+    notFound();
+  }
+
   const articles = getAllArticles();
 
   return (

@@ -35,7 +35,7 @@ export function SectionHeader({
     >
       <h2
         id={id}
-        className="flex items-center gap-3 self-start text-xl font-medium tracking-tight lg:col-span-3"
+        className="flex scroll-mt-24 items-center gap-3 self-start text-xl font-medium tracking-tight lg:col-span-3"
       >
         <span className="size-2 shrink-0 bg-accent" aria-hidden="true" />
         <span className="font-mono text-sm font-normal text-muted-foreground tabular-nums">

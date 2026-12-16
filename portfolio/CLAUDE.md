@@ -105,7 +105,8 @@ Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, sea
 - `public/ctx-bridge1.png` (README screenshot) is unused; `public/rateLab.png` and `public/ctx-bridge-flow.png` were retouched (stray UI controls painted out).
 - `next build` fails with ENOTEMPTY/EPERM on `.next/` while `next dev` or `next start` is running on Windows; stop it or retry.
 - Placeholder-quality copy: `now.ts` and the four sample articles are generic (articles are intentionally kept as samples). `profile.about`, experience and projects come from the resume (Dec 2026). Backend focus in `headline`/`role` is intentional (the owner enjoys backend systems).
-- Contact is a `mailto:` link only (navbar + CTA). `/contact` and `/now` are empty folders, so nothing links to them; add links when those pages are built.
+- Articles are on hold: `features.articles` in `src/data/features.ts` is `false`, which hides the Writing nav item and home section and makes `/articles` routes 404. Flip it to `true` once real articles replace the samples. Navbar "Contact" goes to `/#contact` (the home Contact section), not `mailto:`, because mailto does nothing without a mail app.
+- Contact is email only (CTA on the home page). `/contact` and `/now` are empty folders, so nothing links to them; add links when those pages are built.
 - `next.config.ts` pins `turbopack.root` because a stray `package-lock.json` exists in the user's home folder.
 - `.env.local` is git-ignored; never print or commit it. `.env.example` is un-ignored and safe to commit.
 - Git: repo root is `Portfolio_2026/` (one level above this folder), branch `main`, remote `origin` = github.com/vedanshmdev/Portfolio_2026.

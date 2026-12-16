@@ -1,57 +1,47 @@
-import { ClockIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
+import { SpecList } from "@/components/common/spec-list";
+import { formatDate } from "@/lib/format";
 import type { Article } from "@/types";
 
 type ArticleHeaderProps = {
   article: Article;
 };
 
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(date));
-}
-
 export function ArticleHeader({ article }: ArticleHeaderProps) {
   return (
-    <header className="space-y-6 border-b border-border/60 pb-10">
-      <Link
-        href="/articles"
-        className="inline-flex text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
-      >
-        ← All articles
-      </Link>
-
-      <div className="space-y-4">
-        <ul className="flex flex-wrap gap-2" aria-label="Article tags">
-          {article.tags.map((tag) => (
-            <li key={tag}>
-              <Badge variant="outline">{tag}</Badge>
-            </li>
-          ))}
-        </ul>
-
-        <h1 className="text-4xl text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-          {article.title}
-        </h1>
-
-        <p className="max-w-prose text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          {article.description}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-          <time dateTime={article.date}>{formatDate(article.date)}</time>
-          <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1.5">
-            <ClockIcon className="size-3.5" aria-hidden="true" />
-            {article.readingTime}
-          </span>
-        </div>
+    <header className="pb-10">
+      <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-xs text-muted-foreground">
+        <Link
+          href="/articles"
+          className="transition-colors hover:text-foreground"
+        >
+          ← Writing
+        </Link>
+        <span>Article</span>
       </div>
+
+      <h1 className="text-title mt-10 text-4xl leading-[1.05] sm:mt-14 sm:text-5xl">
+        {article.title}
+      </h1>
+
+      <p className="mt-5 text-lg text-muted-foreground sm:text-xl sm:leading-relaxed">
+        {article.description}
+      </p>
+
+      <SpecList
+        className="mt-8"
+        labelWidth="sm"
+        items={[
+          {
+            label: "Published",
+            value: <time dateTime={article.date}>{formatDate(article.date)}</time>,
+            mono: true,
+          },
+          { label: "Length", value: article.readingTime, mono: true },
+          { label: "Topics", value: article.tags.join(", "), mono: true },
+        ]}
+      />
     </header>
   );
 }

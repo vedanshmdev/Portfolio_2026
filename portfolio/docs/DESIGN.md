@@ -28,17 +28,17 @@ Content should always be the focus.
 
 # Typography
 
-Headings
+Everything (body, UI, titles)
 
-Instrument Serif
+IBM Plex Sans
 
-Body
+Data (dates, figures, stacks, labels, captions)
 
-Newsreader
+IBM Plex Mono
 
-Monospace
-
-JetBrains Mono
+The visual language is an engineering datasheet: paper and ink, hairline rules,
+numbered sections, spec tables, figure captions and one signal-orange accent
+used only for marks. See CLAUDE.md "Design" for the component rules.
 
 Typography should prioritize readability.
 

@@ -8,6 +8,7 @@ export const experience: Experience[] = [
     location: "Bengaluru, India",
     startDate: "June 2025",
     endDate: "Present",
+    keyFigure: "60% faster module migration turnaround",
     description: [
       "Own end-to-end delivery of migrated modules, from the React.js frontend and Spring Boot REST APIs to full-stack integration.",
       "Designed specialized GitHub Copilot agents that automate migrating a legacy monolith into React.js and Spring Boot microservices, cutting module migration turnaround by 60%.",

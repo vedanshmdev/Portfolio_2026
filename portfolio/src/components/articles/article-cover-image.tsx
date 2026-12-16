@@ -15,7 +15,7 @@ export function ArticleCoverImage({
 }: ArticleCoverImageProps) {
   return (
     <figure className="my-10">
-      <div className="overflow-hidden rounded-2xl border border-border/60 bg-muted/30">
+      <div className="overflow-hidden rounded-sm border border-border bg-muted/30">
         <Image
           src={src}
           alt={alt}

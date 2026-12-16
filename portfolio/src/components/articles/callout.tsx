@@ -7,9 +7,9 @@ type CalloutProps = {
 };
 
 const variantStyles = {
-  note: "border-accent/30 bg-accent/5",
-  tip: "border-success/30 bg-success/5",
-  warning: "border-warning/40 bg-warning/10",
+  note: "border-accent",
+  tip: "border-success",
+  warning: "border-warning",
 };
 
 export function Callout({
@@ -20,12 +20,12 @@ export function Callout({
   return (
     <aside
       className={cn(
-        "my-8 rounded-xl border px-5 py-4 text-foreground/90",
+        "my-8 border-l-2 bg-muted/60 px-5 py-4 text-foreground/90",
         variantStyles[variant]
       )}
     >
       {title ? (
-        <p className="mb-2 text-sm font-medium tracking-wide text-foreground uppercase">
+        <p className="mb-2 font-mono text-xs text-muted-foreground">
           {title}
         </p>
       ) : null}

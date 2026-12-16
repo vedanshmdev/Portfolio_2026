@@ -1,40 +1,28 @@
-import Link from "next/link";
-
-import { ProjectCard } from "@/components/cards/project-card";
-import { Container } from "@/components/common/container";
-import { FadeIn } from "@/components/common/fade-in";
-import { SectionHeader } from "@/components/common/section-header";
-import { Button } from "@/components/ui/button";
-import { featuredProjects } from "@/data/projects";
+import { ProjectEntry } from "@/components/cards/project-entry";
+import { DocSection } from "@/components/common/doc-section";
+import { featuredProjects, projects } from "@/data/projects";
 
 export function FeaturedProjectsSection() {
   return (
-    <section
-      aria-labelledby="featured-projects-heading"
-      className="border-t border-border/60 bg-muted/20"
+    <DocSection
+      id="featured-projects-heading"
+      number="01"
+      title="Selected work"
+      intro="Developer tools and backend systems I designed and built end to end. Each has a case study on how it works."
+      href="/projects"
+      linkLabel={`All projects (${projects.length})`}
     >
-      <Container className="py-20 sm:py-24">
-        <SectionHeader
-          title="Featured Projects"
-          description="Selected work spanning developer tools, backend systems, and AI-powered products."
-          href="/projects"
-          linkLabel="View all projects"
-        />
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((project, index) => (
-            <FadeIn key={project.slug} delay={index * 0.08}>
-              <ProjectCard project={project} />
-            </FadeIn>
-          ))}
-        </div>
-
-        <div className="mt-10 flex justify-center sm:hidden">
-          <Button variant="outline" render={<Link href="/projects" />} nativeButton={false}>
-            View all projects
-          </Button>
-        </div>
-      </Container>
-    </section>
+      <div className="divide-y divide-border">
+        {featuredProjects.map((project, index) => (
+          <div key={project.slug} className="py-12 first:pt-0 last:pb-0 sm:py-16">
+            <ProjectEntry
+              project={project}
+              number={`1.${index + 1}`}
+              figure={index + 2}
+            />
+          </div>
+        ))}
+      </div>
+    </DocSection>
   );
 }

@@ -1,40 +1,59 @@
-import { MailIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Container } from "@/components/common/container";
-import { FadeIn } from "@/components/common/fade-in";
-import { Button } from "@/components/ui/button";
+import { CopyEmailButton } from "@/components/common/copy-email-button";
+import { DocSection } from "@/components/common/doc-section";
+import { SpecList, type SpecItem } from "@/components/common/spec-list";
 import { profile } from "@/data/profile";
+import { socials } from "@/data/socials";
+
+function handleOf(href: string) {
+  const path = new URL(href).pathname.replace(/\/$/, "");
+  return path.split("/").pop() ?? href;
+}
 
 export function ContactCtaSection() {
+  const channels: SpecItem[] = socials
+    .filter((social) => social.icon !== "email")
+    .map((social) => ({
+      label: social.label,
+      mono: true,
+      value: (
+        <Link
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-1"
+        >
+          <span className="link-underline">{handleOf(social.href)}</span>
+          <ArrowUpRightIcon
+            className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
+            aria-hidden="true"
+          />
+        </Link>
+      ),
+    }));
+
   return (
-    <section aria-labelledby="contact-cta-heading" className="border-t border-border/60">
-      <Container className="py-20 sm:py-24">
-        <FadeIn>
-          <div className="mx-auto max-w-prose rounded-2xl border border-border/60 bg-card p-8 text-center shadow-sm sm:p-12">
-            <h2
-              id="contact-cta-heading"
-              className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+    <DocSection id="contact-heading" number="05" title="Contact">
+      <div className="grid lg:grid-cols-12 lg:gap-10">
+        <div className="max-w-3xl lg:col-span-9 lg:col-start-4">
+          <p className="max-w-xl text-muted-foreground">
+            Email is the fastest way to reach me. I&apos;m also on GitHub,
+            LinkedIn and X.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href={`mailto:${profile.email}`}
+              className="text-title text-2xl break-all decoration-accent decoration-2 underline-offset-[0.2em] hover:underline sm:text-4xl"
             >
-              Let&apos;s build something together
-            </h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              I&apos;m open to interesting engineering roles, consulting on
-              backend systems, and collaborating on open source. The best way to
-              reach me is email.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                render={<Link href={`mailto:${profile.email}`} />}
-                nativeButton={false}
-              >
-                <MailIcon aria-hidden="true" />
-                {profile.email}
-              </Button>
-            </div>
+              {profile.email}
+            </Link>
+            <CopyEmailButton email={profile.email} />
           </div>
-        </FadeIn>
-      </Container>
-    </section>
+          <SpecList items={channels} className="mt-10" labelWidth="sm" />
+        </div>
+      </div>
+    </DocSection>
   );
 }

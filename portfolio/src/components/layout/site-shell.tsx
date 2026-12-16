@@ -9,7 +9,7 @@ export function SiteShell({ children, className }: SiteShellProps) {
   return (
     <div
       className={cn(
-        "mx-auto flex min-h-full w-full max-w-full flex-col md:max-w-[var(--site-width)]",
+        "flex min-h-full w-full flex-col",
         className
       )}
     >

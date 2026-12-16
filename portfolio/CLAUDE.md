@@ -12,7 +12,7 @@ Specs live in `docs/` (PROJECT, PRODUCT, ARCHITECTURE, DESIGN, DECISIONS, ROADMA
 - Tailwind CSS v4 (CSS-first config in `src/app/globals.css`, no tailwind.config), shadcn/ui `base-nova` style on **Base UI** (`@base-ui/react`, not Radix — use `render={<Link/>} nativeButton={false}` instead of `asChild`)
 - MDX via `@next/mdx` (`next.config.ts`), components mapped in `src/mdx-components.tsx`
 - `framer-motion` (via `FadeIn`), `next-themes` (class strategy, system default), `lucide-react`
-- Fonts: Newsreader (body, `font-sans`), Instrument Serif (headings, `font-heading`), JetBrains Mono (`font-mono`)
+- Fonts: IBM Plex Sans (`font-sans`, everything incl. titles via `.text-title`) and IBM Plex Mono (`font-mono`, data: dates, figures, stacks, labels). No serif.
 - Deploy target: Vercel. Windows dev machine.
 
 Next.js 16 differs from older versions — check `node_modules/next/dist/docs/` before using unfamiliar APIs (see AGENTS.md).
@@ -31,17 +31,18 @@ No test suite.
 ## Layout
 
 ```
-src/app/            routes: / , /experience, /projects, /articles, /articles/[slug]  (empty placeholder folders exist for contact, notes, now, reading, uses)
+src/app/            routes: / , /experience, /projects, /articles, /projects/[slug] (case studies), /articles/[slug]  (empty placeholder folders exist for contact, notes, now, reading, uses)
 src/components/
   ui/               shadcn primitives (badge, button, card, separator, sheet)
   layout/           navbar, footer, site-shell
   sections/         home page sections
-  cards/            project-card, article-card, tweet-ticker
+  cards/            project-entry, project-visual, timeline-row, experience-specs, article-row
   articles/         article header, cover image, callout
-  common/           container, fade-in, section-header, social-links, theme-toggle, brand-icons
-  providers/        theme-provider
-src/data/           typed static data: profile, projects, experience, education, socials, navigation, now, articles, tweets
-src/lib/            articles/ (catalog + getters), tweets/, tokens/ (motion, layout), utils.ts (cn)
+  common/           container, fade-in, doc-section, section-header, page-header, spec-list, figure-caption,
+                    project-links, copy-email-button, local-time, theme-toggle, rate-limiter-demo
+  providers/        theme-provider, motion-provider (MotionConfig reducedMotion="user")
+src/data/           typed static data: profile, projects, experience, education, socials, navigation, now, articles
+src/lib/            articles/ (catalog + getters), site-url.ts, build-info.ts (build date + commit SHA), format.ts (dates/periods), tokens/, utils.ts (cn)
 src/types/index.ts  all shared types
 content/articles/   MDX article bodies
 public/             project screenshots, resume.pdf, images/articles/
@@ -54,13 +55,14 @@ Path aliases: `@/*` -> `src/*`, `@content/*` -> `content/*`.
 
 - **Projects / experience / profile / socials / nav / now**: edit the typed arrays in `src/data/*.ts`.
 - **Articles**: add `content/articles/{slug}.mdx` AND append metadata to `articleCatalog` in `src/lib/articles/catalog.ts` (slug must match). Frontmatter is *not* used; the catalog is the source of truth. `[slug]` page is statically generated with `dynamicParams = false`. Import `Callout` from `@/components/articles/callout` at the top of an MDX file to use it. See `docs/CONTENT_GUIDELINES.md`.
-- Home page (`src/app/page.tsx`) composes: Hero, About, FeaturedProjects, LatestArticles, RecentOnX, CurrentFocus, ContactCta. Inner pages each have their own `layout.tsx` that wraps Navbar/Footer (the home page includes them directly).
-- `SiteShell` caps the page width at `--site-width: 64rem` (md and up); tune it in `globals.css`.
+- Home page (`src/app/page.tsx`) composes: Hero (name, spec table, and "Fig. 1" = `RateLimiterDemo`, an interactive client-side token-bucket demo), then numbered sections 01 Selected work, 02 Experience (+ education), 03 About, 04 Writing, 05 Contact. Inner pages each have their own `layout.tsx` that wraps Navbar/Footer (the home page includes them directly).
+- **Projects**: each entry in `src/data/projects.ts` has a `kind` (shown as "Type"), a short `imageCaption` (figure caption), a `tagline` and optional `caseStudy` (overview, highlights, stats). The first `caseStudy.stats` item is shown as the entry's "Key figure". Experience entries have an optional `keyFigure`. Projects with a `caseStudy` get a page at `/projects/[slug]` automatically; `featured: true` shows them on the home page. Case-study copy is drafted from the resume, READMEs and screenshots; keep it factual. `imageFit: "contain"` is for diagrams (ctx-bridge, `public/ctx-bridge-flow.png`, whose `imageGradient` matches the image background so there are no seams); screenshots use cover, with optional `imagePosition` (e.g. RateLab `"left top"`).
+- Layout is full-bleed: sections span the viewport and `Container` caps content at `--max-width-content` (72rem); prose is 46rem. Tune both in `globals.css`.
 
 ## Conventions
 
 **Architecture**
-- Server Components by default; `"use client"` only when needed (navbar, theme toggle, fade-in, tweet-card).
+- Server Components by default; `"use client"` only when needed (navbar, theme toggle, fade-in, rate-limiter-demo, local-time, copy-email-button).
 - Keep pages thin. Business logic in `src/lib`; shared UI in `src/components`; static content in `content/`; static data in `src/data/`.
 - Prefer composition over big components; no duplicated code.
 
@@ -72,10 +74,13 @@ Path aliases: `@/*` -> `src/*`, `@content/*` -> `content/*`.
 - App Router, Metadata API, `next/image`, `next/link`, lazy-load heavy components, optimize images.
 
 **Design**
-- Minimal, typography first, generous whitespace, subtle animation (150–250ms, no bounce/overshoot/big scaling), no gratuitous gradients, Lucide icons (brand marks in `brand-icons.tsx`), mobile first.
-- Use semantic color tokens (`bg-background`, `text-muted-foreground`, `text-accent`…), never hardcoded colors. Tokens are oklch CSS variables in `globals.css`, light + dark.
-- Accessibility is required: semantic HTML, visible focus, `aria-*`, reduced-motion support (already handled in `FadeIn` and globals).
-- Widths: content `max-w-content` (80rem), prose `max-w-prose` (48rem).
+- Minimal, typography first, generous whitespace, subtle animation (150–250ms, no bounce/overshoot/big scaling), no gratuitous gradients, Lucide icons (socials are text links, no brand icons), mobile first.
+- **Design language: an engineering datasheet.** Paper and ink, hairline rules, numbered sections, spec tables, "Fig. N" captions. No cards, shadows, dot grids, pills, gradients or stat strips (these read as AI-template). Corners are near-square (radius tokens 2-8px).
+- Tokens are oklch CSS variables in `globals.css` (light + dark). Warm paper background, ink foreground, one signal-orange `accent` used only for marks (section squares, token meter, active-nav bar, link hover underline, focus ring), never for body text. `border-border` = hairlines, `border-rule` = solid section rules.
+- Building blocks: `DocSection` (numbered home section) = `SectionHeader` ("■ 01 Title" on a `border-rule`, optional intro + link) + content. `SpecList` for any key/value data (`mono` for data values). `FigureCaption` under every image/figure. `PageHeader` at the top of inner pages (title, description, optional mono meta line). `TimelineRow` for career/education. Utilities: `.text-title` (large medium-weight titles), `.link-underline` (hairline underline, orange on hover).
+- Grid: 12 columns at `lg`; labels/dates/section titles take 3 columns, content takes 9 (`lg:col-start-4`). Project entries are 5 (specs) / 7 (figure). Keep this alignment when adding sections.
+- Accessibility is required: semantic HTML, visible focus, `aria-*`, reduced-motion support. `FadeIn` must always render the motion element (reduced motion is handled by `MotionProvider`); a `<noscript>` style in `layout.tsx` un-hides `[data-fade-in]` content without JS. Never branch on `useReducedMotion` to render a different element: it leaves the server-rendered `opacity:0` in place.
+- Widths: content `max-w-content` (72rem), prose `max-w-prose` (46rem).
 
 **Workflow**
 - For non-trivial changes, state the approach (architecture, reusable pieces, trade-offs) briefly before coding. Ask when requirements are ambiguous.
@@ -83,20 +88,24 @@ Path aliases: `@/*` -> `src/*`, `@content/*` -> `content/*`.
 
 ## Status (what's built vs. planned)
 
-Removed: TinaCMS / `/admin` (conflicted with the static-content decision).
+Removed: TinaCMS / `/admin` (conflicted with the static-content decision) and the X-feed code (`/api/tweets`, tweet ticker, "Recent on X" and "Current Focus" home sections). The X API is pay-per-use and the owner chose not to use it; X is only a social link. The files are in git history if ever needed.
 
-Built: home, `/experience`, `/projects` (list only), `/articles` + article pages with JSON-LD/OG metadata, theme toggle, mobile sheet nav.
+Built: home, `/experience` (with education), `/projects` + case studies for ctx-bridge, RateLab, GitHubfolio, `/articles` ("Writing") + article pages with JSON-LD/OG metadata, theme toggle, mobile sheet nav, copy-email button, live IST clock, build revision in the footer.
 
-Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, per-project pages, search / command palette, reading progress, sitemap/robots, analytics, AI chat, guestbook, terminal mode.
+Visual QA: screenshots via puppeteer-core with reduced motion and a slow scroll (so `whileInView` reveals fire), checked at 1440px (light + dark) and 390px for horizontal overflow.
+
+Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, search / command palette, reading progress, sitemap/robots, OG image, analytics, AI chat, guestbook, terminal mode.
 
 ## Known issues / gotchas
 
-`tsc`, `eslint` and `next build` are all clean as of 2026-12-14.
+`tsc`, `eslint` and `next build` are all clean as of 2026-12-15.
 
 - `profile.siteUrl` comes from `src/lib/site-url.ts`: `NEXT_PUBLIC_SITE_URL` -> `VERCEL_PROJECT_PRODUCTION_URL` -> `http://localhost:3000`. **Set `NEXT_PUBLIC_SITE_URL` in Vercel if using a custom domain**, otherwise canonical/OG/JSON-LD use the `*.vercel.app` host (or localhost if built elsewhere).
-- **Recent on X**: `RecentOnXSection` (async server component) calls `getRecentTweets()` in `src/lib/tweets/index.ts`, which fetches the X API v2 directly with `next: { revalidate: 86400 }` (1 day), then falls back to `curatedTweets` in `src/data/tweets.ts`, then to a plain profile link card. `TweetTicker` is a client component: CSS bottom-to-top ticker (`.ticker-*` in `globals.css`), pauses on hover/focus and via a Pause button, static list under `prefers-reduced-motion` or with fewer than 3 posts. Env: `X_API_TOKEN` (bearer), optional `X_USER_ID` (skips one lookup). X API is **pay-per-use**; a 402 "credits depleted" response just triggers the fallback. A failed fetch during ISR can leave the fallback in place until the next daily revalidation or redeploy. Setup notes: `docs/RECENT_ON_X_SETUP.md` (older docs in `docs/archive/` are outdated).
+- `.env.local` still contains an `X_API_TOKEN` that nothing reads any more; the owner should delete the line and revoke the token in the X developer console.
+- `public/ctx-bridge1.png` (README screenshot) is unused; `public/rateLab.png` and `public/ctx-bridge-flow.png` were retouched (stray UI controls painted out).
+- `next build` fails with ENOTEMPTY/EPERM on `.next/` while `next dev` or `next start` is running on Windows; stop it or retry.
 - Placeholder-quality copy: `now.ts` and the four sample articles are generic (articles are intentionally kept as samples). `profile.about`, experience and projects come from the resume (Dec 2026). Backend focus in `headline`/`role` is intentional (the owner enjoys backend systems).
 - Contact is a `mailto:` link only (navbar + CTA). `/contact` and `/now` are empty folders, so nothing links to them; add links when those pages are built.
 - `next.config.ts` pins `turbopack.root` because a stray `package-lock.json` exists in the user's home folder.
-- `.env.local` holds a real X token — never print or commit it. `.env.example` is un-ignored and safe to commit.
-- Git: repo root is `Portfolio_2026/` (one level above this folder), one commit on `main`, remote `origin` = github.com/vedanshmdev/Portfolio_2026. Most work is uncommitted.
+- `.env.local` is git-ignored; never print or commit it. `.env.example` is un-ignored and safe to commit.
+- Git: repo root is `Portfolio_2026/` (one level above this folder), branch `main`, remote `origin` = github.com/vedanshmdev/Portfolio_2026.

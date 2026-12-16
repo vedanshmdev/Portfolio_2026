@@ -9,16 +9,43 @@ export type SocialLink = {
   icon: "github" | "linkedin" | "email" | "x" | "website";
 };
 
+export type CaseStudyStat = {
+  value: string;
+  label: string;
+};
+
+export type CaseStudyHighlight = {
+  title: string;
+  body: string;
+};
+
+export type CaseStudy = {
+  overview: string[];
+  highlights: CaseStudyHighlight[];
+  stats?: CaseStudyStat[];
+  diagramCaption?: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
-  description: string;
+  /** What kind of thing it is, e.g. "CLI + MCP server". */
+  kind: string;
+  tagline: string;
+  period?: string;
   technologies: string[];
   imageGradient: string;
   image?: string;
+  imageAlt?: string;
+  /** Short figure caption shown under the image. */
+  imageCaption?: string;
+  imageFit?: "cover" | "contain";
+  /** CSS object-position for cover images, e.g. "left top". Defaults to "top". */
+  imagePosition?: string;
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  caseStudy?: CaseStudy;
 };
 
 export type Article = {
@@ -46,6 +73,7 @@ export type Profile = {
   name: string;
   headline: string;
   role: string;
+  focus: string;
   location: string;
   about: string[];
   resumeUrl: string;
@@ -53,12 +81,6 @@ export type Profile = {
   siteUrl: string;
 };
 
-export type Tweet = {
-  id: string;
-  text: string;
-  createdAt: string;
-  url: string;
-};
 
 export type Experience = {
   id: string;
@@ -69,6 +91,8 @@ export type Experience = {
   endDate: string;
   description: string[];
   technologies: string[];
+  /** One headline result, shown in the spec table. */
+  keyFigure?: string;
 };
 
 export type Education = {
@@ -78,4 +102,9 @@ export type Education = {
   startDate: string;
   endDate: string;
   highlights: string[];
+};
+
+export type Stat = {
+  value: string;
+  label: string;
 };

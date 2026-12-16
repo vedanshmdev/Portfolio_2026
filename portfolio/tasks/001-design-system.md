@@ -16,11 +16,11 @@ The goal is to define the reusable design language used across the website.
 
 Primary Font
 
-- Newsreader (body), Instrument Serif (headings) — superseded the original Geist choice
+- IBM Plex Sans (everything)
 
 Monospace
 
-- JetBrains Mono
+- IBM Plex Mono
 
 Typography should prioritize readability.
 

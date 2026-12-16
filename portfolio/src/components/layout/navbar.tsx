@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { Container } from "@/components/common/container";
+import { LocalTime } from "@/components/common/local-time";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,58 +20,66 @@ import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
-function NavLink({
-  href,
-  label,
-  onClick,
-}: {
-  href: string;
-  label: string;
-  onClick?: () => void;
-}) {
+function useIsActive() {
   const pathname = usePathname();
-  const isActive = pathname === href;
 
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={cn(
-        "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground",
-        isActive ? "text-foreground" : "text-muted-foreground"
-      )}
-      aria-current={isActive ? "page" : undefined}
-    >
-      {label}
-    </Link>
-  );
+  return (href: string) =>
+    href.startsWith("/") && (pathname === href || pathname.startsWith(`${href}/`));
 }
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const isActive = useIsActive();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md supports-backdrop-filter:bg-background/70">
-      <Container as="div" className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md supports-backdrop-filter:bg-background/75">
+      <Container className="flex h-14 items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-heading text-lg tracking-tight text-foreground transition-colors hover:text-accent"
+          className="flex items-baseline gap-2.5 rounded-sm focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
-          {profile.name.split(" ")[0]}
-          <span className="text-muted-foreground">.</span>
+          <span className="font-medium tracking-tight text-foreground">
+            {profile.name}
+          </span>
+          <span className="hidden font-mono text-xs text-muted-foreground lg:inline">
+            Software engineer
+          </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden h-full items-stretch gap-6 md:flex"
           aria-label="Main navigation"
         >
           {navigation.map((item) => (
-            <NavLink key={item.href} href={item.href} label={item.label} />
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={cn(
+                "relative flex items-center text-sm transition-colors duration-150 hover:text-foreground",
+                "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent after:opacity-0 after:transition-opacity",
+                isActive(item.href)
+                  ? "text-foreground after:opacity-100"
+                  : "text-muted-foreground"
+              )}
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          <LocalTime className="hidden font-mono text-xs text-muted-foreground lg:inline" />
           <ThemeToggle />
+          <Button
+            variant="outline"
+            size="sm"
+            className="hidden md:inline-flex"
+            render={<Link href={profile.resumeUrl} />}
+            nativeButton={false}
+          >
+            Resume
+          </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
@@ -78,7 +87,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-9 lg:hidden"
+                  className="md:hidden"
                   aria-label="Open navigation menu"
                 />
               }
@@ -87,20 +96,29 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-full sm:max-w-xs">
               <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
+                <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
               <nav
-                className="flex flex-col gap-1 px-4"
+                className="flex flex-col border-t border-border px-4"
                 aria-label="Mobile navigation"
               >
-                {navigation.map((item) => (
-                  <NavLink
-                    key={item.href}
-                    href={item.href}
-                    label={item.label}
-                    onClick={() => setOpen(false)}
-                  />
-                ))}
+                {[{ label: "Home", href: "/" }, ...navigation, { label: "Resume", href: profile.resumeUrl }].map(
+                  (item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={
+                        item.href !== "/" && isActive(item.href)
+                          ? "page"
+                          : undefined
+                      }
+                      className="border-b border-border py-3.5 text-base text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
               </nav>
             </SheetContent>
           </Sheet>

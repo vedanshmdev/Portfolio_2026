@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 
-import { ProjectCard } from "@/components/cards/project-card";
+import { ProjectEntry } from "@/components/cards/project-entry";
 import { Container } from "@/components/common/container";
 import { FadeIn } from "@/components/common/fade-in";
-import { projects } from "@/data/projects";
+import { PageHeader } from "@/components/common/page-header";
+import { caseStudyProjects, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
+
+const description =
+  "Projects by Vedansh Mishra: developer tools, backend systems, and full-stack products, with case studies.";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "A collection of projects I've built, from AI-powered platforms to e-commerce applications.",
+  description,
   alternates: {
     canonical: `${profile.siteUrl}/projects`,
   },
   openGraph: {
     title: `Projects — ${profile.name}`,
-    description: "A collection of projects I've built, from AI-powered platforms to e-commerce applications.",
+    description,
     url: `${profile.siteUrl}/projects`,
     type: "website",
   },
@@ -23,21 +27,22 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content">
-      <Container className="py-16 sm:py-20 lg:py-24">
-        <FadeIn className="mx-auto max-w-prose space-y-4 text-center sm:text-left">
-          <p className="text-sm font-medium text-accent">Work</p>
-          <h1 className="text-4xl text-foreground sm:text-5xl">Projects</h1>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            A selection of projects I&apos;ve built, ranging from AI-powered
-            platforms to full-stack applications. Each project represents a
-            unique challenge and learning opportunity.
-          </p>
-        </FadeIn>
+      <Container className="pt-10 pb-20 sm:pt-14 sm:pb-28">
+        <PageHeader
+          title="Projects"
+          description="Developer tools, backend systems, and full-stack products. The newest ones have a case study covering how they work and why they were built that way."
+          meta={`${projects.length} entries · ${caseStudyProjects.length} case studies`}
+        />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 divide-y divide-border border-t border-rule sm:mt-20">
           {projects.map((project, index) => (
-            <FadeIn key={project.slug} delay={index * 0.06}>
-              <ProjectCard project={project} />
+            <FadeIn key={project.slug} className="py-12 sm:py-16">
+              <ProjectEntry
+                project={project}
+                number={String(index + 1).padStart(2, "0")}
+                figure={index + 1}
+                headingLevel="h2"
+              />
             </FadeIn>
           ))}
         </div>

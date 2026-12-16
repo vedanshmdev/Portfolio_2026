@@ -4,8 +4,9 @@ import type { Profile } from "@/types";
 export const profile: Profile = {
   name: "Vedansh Mishra",
   headline:
-    "I build reliable backend systems and thoughtful developer experiences.",
+    "I build backend systems and developer tools. Lately: a context handoff for coding agents, and a lab for rate-limiting algorithms.",
   role: "Software Engineer · Backend & Full-Stack",
+  focus: "Backend & Full-Stack",
   location: "Bengaluru, India",
   about: [
     "I'm a software engineer at CrimsonLogic, where I own the migration of a legacy JSP monolith to React.js and Spring Boot: frontend modules, REST APIs, and the Keycloak-backed authentication that holds the hybrid system together.",

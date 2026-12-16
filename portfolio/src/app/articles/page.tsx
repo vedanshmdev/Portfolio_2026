@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 
-import { ArticleCard } from "@/components/cards/article-card";
+import { ArticleRow } from "@/components/cards/article-row";
 import { Container } from "@/components/common/container";
 import { FadeIn } from "@/components/common/fade-in";
+import { PageHeader } from "@/components/common/page-header";
 import { getAllArticles } from "@/lib/articles";
 import { profile } from "@/data/profile";
 
+const description =
+  "Long-form writing on backend systems, architecture, and building reliable software.";
+
 export const metadata: Metadata = {
-  title: "Articles",
-  description:
-    "Long-form writing on backend systems, architecture, and building reliable software.",
+  title: "Writing",
+  description,
   alternates: {
     canonical: `${profile.siteUrl}/articles`,
   },
   openGraph: {
-    title: `Articles — ${profile.name}`,
-    description:
-      "Long-form writing on backend systems, architecture, and building reliable software.",
+    title: `Writing — ${profile.name}`,
+    description,
     url: `${profile.siteUrl}/articles`,
     type: "website",
   },
@@ -27,23 +29,30 @@ export default function ArticlesPage() {
 
   return (
     <main id="main-content">
-      <Container className="py-16 sm:py-20 lg:py-24">
-        <FadeIn className="mx-auto max-w-prose space-y-4 text-center sm:text-left">
-          <p className="text-sm font-medium text-accent">Writing</p>
-          <h1 className="text-4xl text-foreground sm:text-5xl">Articles</h1>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            Deep dives on production systems, trade-offs I&apos;ve learned in
-            the field, and notes I wish I had earlier in my career.
-          </p>
-        </FadeIn>
+      <Container className="pt-10 pb-20 sm:pt-14 sm:pb-28">
+        <PageHeader
+          title="Writing"
+          description="Deep dives on production systems, trade-offs learned in the field, and notes on building reliable software."
+          meta={`${articles.length} articles`}
+        />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {articles.map((article, index) => (
-            <FadeIn key={article.slug} delay={index * 0.06}>
-              <ArticleCard article={article} />
-            </FadeIn>
-          ))}
-        </div>
+        <FadeIn className="mt-14 sm:mt-20">
+          <div
+            className="hidden grid-cols-12 gap-10 border-t border-rule pt-3 pb-1 font-mono text-xs text-muted-foreground lg:grid"
+            aria-hidden="true"
+          >
+            <span className="col-span-3">Published</span>
+            <span className="col-span-7">Title</span>
+            <span className="col-span-2">Length</span>
+          </div>
+          <ul className="divide-y divide-border border-y border-border max-lg:border-t-rule">
+            {articles.map((article) => (
+              <li key={article.slug}>
+                <ArticleRow article={article} />
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
       </Container>
     </main>
   );

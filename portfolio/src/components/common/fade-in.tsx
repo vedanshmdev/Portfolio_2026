@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 import { fadeInUp } from "@/lib/tokens/motion";
-import { cn } from "@/lib/utils";
 
 type FadeInProps = {
   children: React.ReactNode;
@@ -12,26 +11,26 @@ type FadeInProps = {
   as?: "div" | "section" | "article";
 };
 
+/**
+ * Fades content in as it scrolls into view. Always renders the same element on
+ * server and client; reduced motion is handled globally by MotionProvider and
+ * a <noscript> rule in the root layout keeps content visible without JS.
+ */
 export function FadeIn({
   children,
   className,
   delay = 0,
   as = "div",
 }: FadeInProps) {
-  const shouldReduceMotion = useReducedMotion();
   const Component = motion[as];
-
-  if (shouldReduceMotion) {
-    const StaticComponent = as;
-    return <StaticComponent className={className}>{children}</StaticComponent>;
-  }
 
   return (
     <Component
-      className={cn(className)}
+      data-fade-in=""
+      className={className}
       initial={fadeInUp.initial}
       whileInView={fadeInUp.animate}
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
       transition={{ ...fadeInUp.transition, delay }}
     >
       {children}

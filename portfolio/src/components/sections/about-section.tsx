@@ -1,25 +1,23 @@
-import { Container } from "@/components/common/container";
-import { FadeIn } from "@/components/common/fade-in";
+import { DocSection } from "@/components/common/doc-section";
 import { profile } from "@/data/profile";
 
 export function AboutSection() {
+  const [lede, ...rest] = profile.about;
+
   return (
-    <section aria-labelledby="about-heading" className="border-t border-border/60">
-      <Container className="py-20 sm:py-24">
-        <FadeIn className="mx-auto max-w-prose space-y-6">
-          <h2
-            id="about-heading"
-            className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-          >
-            About
-          </h2>
-          <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-            {profile.about.map((paragraph) => (
+    <DocSection id="about-heading" number="03" title="About">
+      <div className="grid lg:grid-cols-12 lg:gap-10">
+        <div className="max-w-3xl lg:col-span-9 lg:col-start-4">
+          <p className="text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-snug">
+            {lede}
+          </p>
+          <div className="mt-8 gap-10 space-y-5 text-muted-foreground md:columns-2 md:space-y-0 [&>p]:break-inside-avoid md:[&>p+p]:mt-5">
+            {rest.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
           </div>
-        </FadeIn>
-      </Container>
-    </section>
+        </div>
+      </div>
+    </DocSection>
   );
 }

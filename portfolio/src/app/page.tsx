@@ -4,11 +4,10 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { AboutSection } from "@/components/sections/about-section";
 import { ContactCtaSection } from "@/components/sections/contact-cta-section";
-import { CurrentFocusSection } from "@/components/sections/current-focus-section";
+import { ExperienceSnapshotSection } from "@/components/sections/experience-snapshot-section";
 import { FeaturedProjectsSection } from "@/components/sections/featured-projects-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { LatestArticlesSection } from "@/components/sections/latest-articles-section";
-import { RecentOnXSection } from "@/components/sections/recent-on-x-section";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -70,11 +69,10 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <HeroSection />
-        <AboutSection />
         <FeaturedProjectsSection />
+        <ExperienceSnapshotSection />
+        <AboutSection />
         <LatestArticlesSection />
-        <RecentOnXSection />
-        <CurrentFocusSection />
         <ContactCtaSection />
       </main>
       <Footer />

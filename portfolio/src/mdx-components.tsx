@@ -8,7 +8,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h2: ({ className, ...props }) => (
       <h2
         className={cn(
-          "mt-12 mb-4 text-2xl text-foreground first:mt-0 sm:text-3xl",
+          "mt-14 mb-4 border-t border-border pt-6 text-2xl font-medium tracking-tight text-foreground first:mt-0",
           className
         )}
         {...props}
@@ -16,20 +16,20 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     h3: ({ className, ...props }) => (
       <h3
-        className={cn("mt-8 mb-3 text-xl text-foreground sm:text-2xl", className)}
+        className={cn("mt-10 mb-3 text-lg font-medium tracking-tight text-foreground", className)}
         {...props}
       />
     ),
     p: ({ className, ...props }) => (
       <p
-        className={cn("mb-5 text-base leading-relaxed text-foreground/90", className)}
+        className={cn("mb-5 text-[1.0625rem] leading-[1.75] text-foreground/85", className)}
         {...props}
       />
     ),
     a: ({ className, ...props }) => (
       <a
         className={cn(
-          "font-medium text-accent underline-offset-4 transition-colors hover:underline",
+          "font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent",
           className
         )}
         {...props}
@@ -37,13 +37,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     ul: ({ className, ...props }) => (
       <ul
-        className={cn("mb-5 list-disc space-y-2 pl-6 text-foreground/90", className)}
+        className={cn("mb-5 list-disc space-y-2 pl-6 text-[1.0625rem] text-foreground/85 marker:text-subtle", className)}
         {...props}
       />
     ),
     ol: ({ className, ...props }) => (
       <ol
-        className={cn("mb-5 list-decimal space-y-2 pl-6 text-foreground/90", className)}
+        className={cn("mb-5 list-decimal space-y-2 pl-6 text-[1.0625rem] text-foreground/85 marker:text-subtle", className)}
         {...props}
       />
     ),
@@ -53,7 +53,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     blockquote: ({ className, ...props }) => (
       <blockquote
         className={cn(
-          "my-8 border-l-2 border-accent/40 pl-5 text-muted-foreground italic",
+          "my-8 border-l-2 border-border-strong pl-5 text-muted-foreground",
           className
         )}
         {...props}
@@ -76,7 +76,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       return (
         <code
           className={cn(
-            "rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.9em] text-foreground",
+            "rounded-sm border border-border bg-muted px-1 py-0.5 font-mono text-[0.85em] text-foreground",
             className
           )}
           {...props}
@@ -88,7 +88,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     pre: ({ className, ...props }) => (
       <pre
         className={cn(
-          "my-6 overflow-x-auto rounded-xl border border-border/70 bg-muted/50 p-4 font-mono text-sm leading-relaxed text-foreground",
+          "my-7 overflow-x-auto rounded-sm border border-border bg-muted/60 p-4 font-mono text-[0.8125rem] leading-relaxed text-foreground",
           className
         )}
         {...props}

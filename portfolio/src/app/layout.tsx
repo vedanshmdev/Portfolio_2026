@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
+import { AnimatedFavicon } from "@/components/common/animated-favicon";
 import { SiteShell } from "@/components/layout/site-shell";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -47,6 +48,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full">
         <ThemeProvider>
+          <AnimatedFavicon />
           <MotionProvider>
             <SiteShell>
               <a

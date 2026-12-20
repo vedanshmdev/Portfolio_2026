@@ -89,6 +89,20 @@ function specsFor(project: Project): SpecItem[] {
           },
         ]
       : []),
+    ...(project.npmUrl
+      ? [
+          {
+            label: "npm",
+            mono: true,
+            value: (
+              <ExternalLink
+                href={project.npmUrl}
+                label={project.npmUrl.replace("https://www.npmjs.com/package/", "")}
+              />
+            ),
+          },
+        ]
+      : []),
     ...(project.liveUrl
       ? [
           {

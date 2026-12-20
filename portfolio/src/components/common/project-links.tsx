@@ -38,6 +38,17 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
         </Link>
       ) : null}
+      {project.npmUrl ? (
+        <Link
+          href={project.npmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={externalLink}
+        >
+          npm
+          <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
+        </Link>
+      ) : null}
       {project.liveUrl ? (
         <Link
           href={project.liveUrl}

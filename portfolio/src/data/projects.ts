@@ -2,11 +2,11 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    slug: "ctx-bridge",
-    name: "ctx-bridge",
+    slug: "ctx-handover",
+    name: "ctx-handover",
     kind: "CLI + stdio MCP server",
     tagline:
-      "Switch between Claude Code and Codex CLI without losing the thread. A local-first CLI and MCP server that hands your live coding context to the next agent.",
+      "Switch between Claude Code and Codex CLI without losing the thread. A local-first CLI and MCP server that hands your live coding context to the next agent. Published on npm.",
     period: "December 2026",
     technologies: [
       "TypeScript",
@@ -17,17 +17,19 @@ export const projects: Project[] = [
       "Git CLI",
     ],
     imageGradient: "from-[#0e1116] to-[#0e1116]",
-    image: "/ctx-bridge-flow.png",
+    image: "/ctx-handover-flow.png",
     imageAlt:
       "Flow diagram: git, session transcripts, Claude Code hooks and MCP checkpoints are compiled, merged and redacted into state.json and HANDOFF.md",
     imageFit: "contain",
     imageCaption: "How a handoff is compiled",
-    githubUrl: "https://github.com/vedanshmdev/ctx-bridge",
+    githubUrl: "https://github.com/vedanshmdev/ctx-handover",
+    npmUrl: "https://www.npmjs.com/package/ctx-handover",
     featured: true,
     caseStudy: {
       overview: [
         "Agent sessions end: a rate limit hits, you interrupt, or a long session gets compacted. The next session knows nothing, and you spend the first ten minutes re-explaining the goal, the half-finished edits, and the test that was failing.",
-        "ctx-bridge writes that context down for you, automatically, in a form an agent can trust. It is a zero-cloud CLI plus a stdio MCP server: no server, no database, no network. State lives in two files in .ctx/.",
+        "ctx-handover writes that context down for you, automatically, in a form an agent can trust. It is a zero-cloud CLI plus a stdio MCP server: no server, no database, no network. State lives in two files in .ctx/.",
+        "It is published on npm as ctx-handover, so anyone can install it from the public registry.",
       ],
       stats: [
         { value: "~350", label: "tokens in a compiled handoff" },
@@ -37,6 +39,10 @@ export const projects: Project[] = [
       diagramCaption:
         "Git state, session transcripts, Claude Code hooks and MCP checkpoints are merged and redacted into one compact handoff.",
       highlights: [
+        {
+          title: "Published on npm",
+          body: "Released as the ctx-handover package on the public npm registry, with a CLI and an MCP server ready to install. The original name, ctx-bridge, was already taken on npm, so the project was renamed for release.",
+        },
         {
           title: "Evidence over recollection",
           body: "Facts are compiled from Git internals (status, diff, HEAD SHA) and streamed .jsonl session transcripts, each tagged with its provenance. Guesses are labelled as guesses.",
@@ -162,6 +168,7 @@ export const projects: Project[] = [
     kind: "Web front-end",
     tagline:
       "Furniture e-commerce front-end with advanced React patterns: a streamlined cart, wish list, product detail pages, account management, and notifications.",
+    period: "May – July 2024",
     technologies: ["JavaScript", "React.js", "GitHub", "AWS", "VS Code"],
     imageGradient: "from-emerald-600/80 to-teal-900/90",
     image: "/ecommerce_homepage-1.png",
@@ -176,6 +183,7 @@ export const projects: Project[] = [
     kind: "Full-stack web app",
     tagline:
       "A MERN-stack social app with JWT authentication, posts, comments, likes and follows, dark mode, and real-time communication.",
+    period: "March – May 2024",
     technologies: ["MongoDB", "Express", "React.js", "Node.js", "Cloudinary"],
     imageGradient: "from-violet-600/80 to-purple-900/90",
     image: "/SocialWeave.png",

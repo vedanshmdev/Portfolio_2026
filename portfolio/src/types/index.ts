@@ -44,6 +44,8 @@ export type Project = {
   imagePosition?: string;
   githubUrl?: string;
   liveUrl?: string;
+  /** Package page on the npm registry. */
+  npmUrl?: string;
   featured?: boolean;
   caseStudy?: CaseStudy;
 };

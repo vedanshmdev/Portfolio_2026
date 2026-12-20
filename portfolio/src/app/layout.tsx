@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { AnimatedFavicon } from "@/components/common/animated-favicon";
+import { SpotlightTracker } from "@/components/common/spotlight-tracker";
 import { SiteShell } from "@/components/layout/site-shell";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -9,20 +10,27 @@ import { profile } from "@/data/profile";
 
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+const sans = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const display = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: {
     default: `${profile.name} — Software Engineer`,
     template: `%s — ${profile.name}`,
@@ -38,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plexSans.variable} ${plexMono.variable} h-full`}
+      className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}
       suppressHydrationWarning
     >
       <head>
@@ -49,6 +57,7 @@ export default function RootLayout({
       <body className="min-h-full">
         <ThemeProvider>
           <AnimatedFavicon />
+          <SpotlightTracker />
           <MotionProvider>
             <SiteShell>
               <a

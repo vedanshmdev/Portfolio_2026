@@ -15,7 +15,7 @@ export function PageHeader({ title, description, meta }: PageHeaderProps) {
         {description}
       </p>
       {meta ? (
-        <p className="mt-4 font-mono text-xs text-muted-foreground">{meta}</p>
+        <p className="mt-4 font-mono text-xs text-accent">{meta}</p>
       ) : null}
     </FadeIn>
   );

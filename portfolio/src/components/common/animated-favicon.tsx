@@ -9,9 +9,9 @@ import { useEffect } from "react";
  *
  * Canvas needs literal colours; these match the site's ink and accent.
  */
-const INK = "#1b1916";
-const TRACK = "#3a3631";
-const ACCENT = "#e8561c";
+const INK = "#0f172a";
+const TRACK = "#1e293b";
+const ACCENT = "#22d3ee";
 
 const CAPACITY = 5;
 const SIZE = 64;

@@ -38,11 +38,11 @@ export function ContactCtaSection() {
   return (
     <DocSection
       id="contact"
-      number={features.articles ? "05" : "04"}
+      number={features.articles ? "06" : "05"}
       title="Contact"
     >
       <div className="grid lg:grid-cols-12 lg:gap-10">
-        <div className="max-w-3xl lg:col-span-9 lg:col-start-4">
+        <div className="max-w-3xl lg:col-span-9">
           <p className="max-w-xl text-muted-foreground">
             Email is the fastest way to reach me. I&apos;m also on GitHub,
             LinkedIn and X.
@@ -50,7 +50,7 @@ export function ContactCtaSection() {
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
               href={`mailto:${profile.email}`}
-              className="text-title text-2xl break-all decoration-accent decoration-2 underline-offset-[0.2em] hover:underline sm:text-4xl"
+              className="text-title text-gradient text-2xl break-all decoration-accent decoration-2 underline-offset-[0.2em] hover:underline sm:text-4xl"
             >
               {profile.email}
             </Link>

@@ -14,8 +14,8 @@ type SectionHeaderProps = {
 };
 
 /**
- * Numbered section heading on a solid rule, as in a datasheet:
- * "■ 01  Selected work" on the left, an optional intro and link on the right.
+ * Numbered section heading: "01. Selected work" with a hairline running to
+ * the edge, then an optional intro and link underneath.
  */
 export function SectionHeader({
   id,
@@ -27,25 +27,25 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div
-      className={cn(
-        "grid gap-4 border-t border-rule pt-4 lg:grid-cols-12 lg:gap-8",
-        className
-      )}
-    >
-      <h2
-        id={id}
-        className="flex scroll-mt-24 items-center gap-3 self-start text-xl font-medium tracking-tight lg:col-span-3"
-      >
-        <span className="size-2 shrink-0 bg-accent" aria-hidden="true" />
-        <span className="font-mono text-sm font-normal text-muted-foreground tabular-nums">
-          {number}
-        </span>
-        {title}
-      </h2>
+    <div className={cn("flex flex-col gap-5", className)}>
+      <div className="flex items-center gap-5">
+        <h2
+          id={id}
+          className="flex shrink-0 scroll-mt-24 items-baseline gap-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+        >
+          <span className="font-mono text-base font-normal text-accent tabular-nums sm:text-lg">
+            {number}.
+          </span>
+          {title}
+        </h2>
+        <span
+          className="h-px flex-1 bg-gradient-to-r from-accent/50 via-border to-transparent"
+          aria-hidden="true"
+        />
+      </div>
 
       {intro || href ? (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 lg:col-span-9">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
           {intro ? (
             <p className="max-w-xl text-muted-foreground">{intro}</p>
           ) : (
@@ -54,7 +54,7 @@ export function SectionHeader({
           {href && linkLabel ? (
             <Link
               href={href}
-              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent"
             >
               <span className="link-underline">{linkLabel}</span>
               <ArrowRightIcon

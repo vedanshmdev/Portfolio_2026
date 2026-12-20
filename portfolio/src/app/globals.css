@@ -5,17 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design language: an engineering datasheet.
- * Paper and ink, hairline rules, numbered sections, spec tables and figure
- * captions. One signal-orange accent, used for marks (never for body text).
- * Corners are nearly square and surfaces are flat: structure comes from rules,
- * not from shadows.
+ * Design language: tech / futuristic. Dark navy (#0F172A) and neon cyan
+ * (#22D3EE) in dark mode, slate and deep cyan in light mode. Space Grotesk for
+ * display, Inter for text, JetBrains Mono for data. Rounded panels with
+ * hairline borders that glow cyan on hover; cyan for links, marks and data.
  */
 
 @theme inline {
-  --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-plex-mono);
-  --font-heading: var(--font-plex-sans);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --font-heading: var(--font-display);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -45,12 +44,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 5px;
-  --radius-2xl: 6px;
-  --radius-3xl: 8px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
 
   --shadow-xs: none;
   --shadow-sm: none;
@@ -66,64 +65,64 @@
 }
 
 :root {
-  --background: oklch(0.985 0.004 85);
-  --foreground: oklch(0.2 0.006 70);
-  --card: oklch(0.995 0.002 85);
-  --card-foreground: oklch(0.2 0.006 70);
-  --popover: oklch(0.995 0.002 85);
-  --popover-foreground: oklch(0.2 0.006 70);
-  --primary: oklch(0.2 0.006 70);
-  --primary-foreground: oklch(0.985 0.004 85);
-  --secondary: oklch(0.955 0.005 85);
-  --secondary-foreground: oklch(0.2 0.006 70);
-  --muted: oklch(0.955 0.005 85);
-  --muted-foreground: oklch(0.47 0.008 70);
-  --subtle: oklch(0.62 0.008 70);
-  --accent: oklch(0.64 0.2 40);
+  --background: oklch(0.984 0.003 247.9);
+  --foreground: oklch(0.208 0.042 265.8);
+  --card: oklch(0.995 0.002 250);
+  --card-foreground: oklch(0.208 0.042 265.8);
+  --popover: oklch(0.995 0.002 250);
+  --popover-foreground: oklch(0.208 0.042 265.8);
+  --primary: oklch(0.208 0.042 265.8);
+  --primary-foreground: oklch(0.984 0.003 247.9);
+  --secondary: oklch(0.955 0.008 255);
+  --secondary-foreground: oklch(0.208 0.042 265.8);
+  --muted: oklch(0.955 0.008 255);
+  --muted-foreground: oklch(0.446 0.043 257.3);
+  --subtle: oklch(0.554 0.041 257.4);
+  --accent: oklch(0.52 0.105 223.1);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.55 0.2 27);
   --success: oklch(0.52 0.12 150);
   --success-foreground: oklch(0.99 0 0);
   --warning: oklch(0.72 0.15 75);
-  --warning-foreground: oklch(0.2 0.006 70);
+  --warning-foreground: oklch(0.208 0.042 265.8);
   --error: oklch(0.55 0.2 27);
   --error-foreground: oklch(0.99 0 0);
-  --border: oklch(0.2 0.006 70 / 11%);
-  --border-strong: oklch(0.2 0.006 70 / 22%);
-  --rule: oklch(0.2 0.006 70);
-  --input: oklch(0.2 0.006 70 / 18%);
-  --ring: oklch(0.64 0.2 40 / 60%);
+  --border: oklch(0.208 0.042 265.8 / 11%);
+  --border-strong: oklch(0.208 0.042 265.8 / 22%);
+  --rule: oklch(0.208 0.042 265.8);
+  --input: oklch(0.208 0.042 265.8 / 18%);
+  --ring: oklch(0.52 0.105 223.1 / 60%);
   --radius: 0.25rem;
 }
 
 .dark {
-  --background: oklch(0.165 0.004 70);
-  --foreground: oklch(0.93 0.006 85);
-  --card: oklch(0.19 0.004 70);
-  --card-foreground: oklch(0.93 0.006 85);
-  --popover: oklch(0.19 0.004 70);
-  --popover-foreground: oklch(0.93 0.006 85);
-  --primary: oklch(0.93 0.006 85);
-  --primary-foreground: oklch(0.18 0.004 70);
-  --secondary: oklch(0.22 0.005 70);
-  --secondary-foreground: oklch(0.93 0.006 85);
-  --muted: oklch(0.21 0.005 70);
-  --muted-foreground: oklch(0.69 0.008 80);
-  --subtle: oklch(0.52 0.008 80);
-  --accent: oklch(0.72 0.17 45);
-  --accent-foreground: oklch(0.18 0.004 70);
+  --background: oklch(0.208 0.042 265.8);
+  --foreground: oklch(0.967 0 0);
+  --card: oklch(0.235 0.04 265);
+  --card-foreground: oklch(0.967 0 0);
+  --popover: oklch(0.235 0.04 265);
+  --popover-foreground: oklch(0.967 0 0);
+  --primary: oklch(0.967 0 0);
+  --primary-foreground: oklch(0.208 0.042 265.8);
+  --secondary: oklch(0.26 0.04 265);
+  --secondary-foreground: oklch(0.967 0 0);
+  --muted: oklch(0.25 0.04 265);
+  --muted-foreground: oklch(0.704 0.04 256.8);
+  --subtle: oklch(0.554 0.041 257.4);
+  --accent: oklch(0.797 0.134 211.5);
+  --accent-foreground: oklch(0.208 0.042 265.8);
   --destructive: oklch(0.7 0.17 25);
   --success: oklch(0.75 0.14 150);
-  --success-foreground: oklch(0.18 0.004 70);
+  --success-foreground: oklch(0.208 0.042 265.8);
   --warning: oklch(0.8 0.14 80);
-  --warning-foreground: oklch(0.18 0.004 70);
+  --warning-foreground: oklch(0.208 0.042 265.8);
   --error: oklch(0.7 0.17 25);
-  --error-foreground: oklch(0.18 0.004 70);
-  --border: oklch(0.93 0.006 85 / 11%);
-  --border-strong: oklch(0.93 0.006 85 / 22%);
-  --rule: oklch(0.93 0.006 85 / 75%);
-  --input: oklch(0.93 0.006 85 / 16%);
-  --ring: oklch(0.72 0.17 45 / 60%);
+  --error-foreground: oklch(0.208 0.042 265.8);
+  --border: oklch(0.967 0 0 / 11%);
+  --border-strong: oklch(0.967 0 0 / 22%);
+  --rule: oklch(0.967 0 0 / 75%);
+  --input: oklch(0.967 0 0 / 16%);
+  --ring: oklch(0.797 0.134 211.5 / 60%);
 }
 
 @layer base {
@@ -146,7 +145,7 @@
   h4,
   h5,
   h6 {
-    @apply text-balance text-foreground;
+    @apply text-balance font-heading text-foreground;
   }
 
   p {
@@ -190,21 +189,88 @@
 
   /* Large titles: tight, medium-weight sans. */
   .text-title {
-    font-weight: 500;
+    font-family: var(--font-heading);
+    font-weight: 600;
     letter-spacing: -0.028em;
     line-height: 1;
   }
 
-  /* Underline that turns signal orange on hover, for text links. */
+  /* Underline that turns the signal accent on hover, for text links. */
   .link-underline {
     text-decoration-line: underline;
     text-decoration-color: var(--border-strong);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--duration-fast) var(--ease-default);
+    transition:
+      color var(--duration-fast) var(--ease-default),
+      text-decoration-color var(--duration-fast) var(--ease-default);
   }
 
   .link-underline:hover {
+    color: var(--accent);
     text-decoration-color: var(--accent);
   }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Accent-to-ink gradient for a word or two of display text. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent) 10%,
+    color-mix(in oklch, var(--accent) 45%, var(--foreground)) 90%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Soft accent halo for interactive surfaces. */
+@utility glow-accent {
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--accent) 35%, transparent),
+    0 10px 40px -12px color-mix(in oklch, var(--accent) 55%, transparent);
+}
+
+/* Terminal cursor. Reduced motion freezes it (see base layer). */
+@utility cursor-blink {
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+
+/*
+ * Cursor spotlight: SpotlightTracker sets --spot-x/--spot-y on the hovered
+ * [data-spotlight] surface; the glow fades in while the pointer is over it.
+ */
+[data-spotlight] {
+  position: relative;
+}
+
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklch, var(--accent) 11%, transparent),
+    transparent 65%
+  );
+  transition: opacity var(--duration-normal) var(--ease-default);
+}
+
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
 }

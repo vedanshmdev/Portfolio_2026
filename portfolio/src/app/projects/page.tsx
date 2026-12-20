@@ -34,9 +34,9 @@ export default function ProjectsPage() {
           meta={`${projects.length} entries · ${caseStudyProjects.length} case studies`}
         />
 
-        <div className="mt-14 divide-y divide-border border-t border-rule sm:mt-20">
+        <div className="mt-14 space-y-8 sm:mt-20">
           {projects.map((project, index) => (
-            <FadeIn key={project.slug} className="py-12 sm:py-16">
+            <FadeIn key={project.slug}>
               <ProjectEntry
                 project={project}
                 number={String(index + 1).padStart(2, "0")}

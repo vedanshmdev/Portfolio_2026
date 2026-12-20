@@ -12,9 +12,9 @@ export function FeaturedProjectsSection() {
       href="/projects"
       linkLabel={`All projects (${projects.length})`}
     >
-      <div className="divide-y divide-border">
+      <div className="space-y-8">
         {featuredProjects.map((project, index) => (
-          <div key={project.slug} className="py-12 first:pt-0 last:pb-0 sm:py-16">
+          <div key={project.slug}>
             <ProjectEntry
               project={project}
               number={`1.${index + 1}`}

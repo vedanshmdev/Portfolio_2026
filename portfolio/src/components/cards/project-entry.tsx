@@ -19,12 +19,31 @@ function specsFor(project: Project): SpecItem[] {
 
   return [
     { label: "Type", value: project.kind },
-    { label: "Stack", value: project.technologies.join(", "), mono: true },
+    {
+      label: "Stack",
+      value: (
+        <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
+          {project.technologies.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
     ...(keyFigure
       ? [
           {
             label: "Key figure",
-            value: `${keyFigure.value} ${keyFigure.label}`,
+            value: (
+              <>
+                <span className="text-accent">{keyFigure.value}</span>{" "}
+                {keyFigure.label}
+              </>
+            ),
             mono: true,
           },
         ]
@@ -35,7 +54,7 @@ function specsFor(project: Project): SpecItem[] {
   ];
 }
 
-/** One project as a datasheet entry: specs on the left, figure on the right. */
+/** One project as a glowing card: specs on the left, figure on the right. */
 export function ProjectEntry({
   project,
   number,
@@ -45,17 +64,19 @@ export function ProjectEntry({
   const caseStudyHref = project.caseStudy ? `/projects/${project.slug}` : null;
 
   return (
-    <article className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <article
+      data-spotlight
+      className="group/card grid gap-8 rounded-2xl border border-border bg-card/60 p-5 transition-[border-color,box-shadow] duration-200 hover:border-accent/40 hover:glow-accent sm:p-8 lg:grid-cols-12 lg:gap-10">
       <div className="flex flex-col lg:col-span-5">
         <div className="flex items-baseline gap-3">
-          <span className="font-mono text-sm text-muted-foreground tabular-nums">
+          <span className="font-mono text-sm text-accent tabular-nums">
             {number}
           </span>
           <Heading className="text-title text-3xl sm:text-4xl">
             {caseStudyHref ? (
               <Link
                 href={caseStudyHref}
-                className="decoration-accent decoration-2 underline-offset-[0.2em] hover:underline"
+                className="transition-colors duration-150 hover:text-accent"
               >
                 {project.name}
               </Link>
@@ -82,14 +103,14 @@ export function ProjectEntry({
           >
             <ProjectVisual
               project={project}
-              className="aspect-[16/10] rounded-sm border border-border transition-colors duration-200 group-hover:border-border-strong"
+              className="aspect-[16/10] rounded-lg border border-border transition-colors duration-200 group-hover/card:border-accent/40"
               sizes="(max-width: 1024px) 100vw, 680px"
             />
           </Link>
         ) : (
           <ProjectVisual
             project={project}
-            className="aspect-[16/10] rounded-sm border border-border"
+            className="aspect-[16/10] rounded-lg border border-border"
             sizes="(max-width: 1024px) 100vw, 680px"
           />
         )}

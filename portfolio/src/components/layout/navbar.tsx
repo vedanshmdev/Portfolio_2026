@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { Container } from "@/components/common/container";
+import { CommandPalette } from "@/components/common/command-palette";
 import { LocalTime } from "@/components/common/local-time";
+import { ScrollProgress } from "@/components/common/scroll-progress";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,7 +43,10 @@ export function Navbar() {
           href="/"
           className="flex items-baseline gap-2.5 rounded-sm focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
-          <span className="font-medium tracking-tight text-foreground">
+          <span className="font-heading font-semibold tracking-tight text-foreground">
+            <span className="font-mono text-accent" aria-hidden="true">
+              ~/
+            </span>
             {profile.name}
           </span>
           <span className="hidden font-mono text-xs text-muted-foreground lg:inline">
@@ -61,8 +66,9 @@ export function Navbar() {
               className={cn(
                 "relative flex items-center text-sm transition-colors duration-150 hover:text-foreground",
                 "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent after:opacity-0 after:transition-opacity",
+                "after:shadow-[0_0_12px_var(--accent)]",
                 isActive(item.href)
-                  ? "text-foreground after:opacity-100"
+                  ? "text-accent after:opacity-100"
                   : "text-muted-foreground"
               )}
             >
@@ -73,6 +79,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LocalTime className="hidden font-mono text-xs text-muted-foreground lg:inline" />
+          <CommandPalette />
           <ThemeToggle />
           <Button
             variant="outline"
@@ -125,6 +132,7 @@ export function Navbar() {
           </Sheet>
         </div>
       </Container>
+      <ScrollProgress />
     </header>
   );
 }

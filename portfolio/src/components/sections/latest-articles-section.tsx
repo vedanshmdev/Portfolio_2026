@@ -6,7 +6,7 @@ export function LatestArticlesSection() {
   return (
     <DocSection
       id="latest-articles-heading"
-      number="04"
+      number="05"
       title="Writing"
       href="/articles"
       linkLabel="All articles"

@@ -10,7 +10,7 @@ type ProjectLinksProps = {
 };
 
 const externalLink =
-  "group/link inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground";
+  "group/link inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-accent";
 
 export function ProjectLinks({ project, className }: ProjectLinksProps) {
   return (
@@ -18,7 +18,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
       {project.caseStudy ? (
         <Link
           href={`/projects/${project.slug}`}
-          className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-foreground"
+          className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-accent"
         >
           <span className="link-underline">Case study</span>
           <ArrowRightIcon

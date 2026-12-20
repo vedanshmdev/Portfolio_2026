@@ -27,7 +27,7 @@ export function TimelineRow({
         className
       )}
     >
-      <p className="font-mono text-[0.8125rem] text-muted-foreground tabular-nums lg:col-span-3 lg:pt-1">
+      <p className="font-mono text-[0.8125rem] text-accent tabular-nums lg:col-span-3 lg:pt-1">
         {period}
       </p>
 
@@ -45,9 +45,11 @@ export function TimelineRow({
             {points.map((point) => (
               <li key={point} className="flex gap-3.5">
                 <span
-                  className="mt-[0.7em] size-1 shrink-0 bg-subtle"
+                  className="shrink-0 font-mono text-accent"
                   aria-hidden="true"
-                />
+                >
+                  ▹
+                </span>
                 <span className="leading-relaxed">{point}</span>
               </li>
             ))}

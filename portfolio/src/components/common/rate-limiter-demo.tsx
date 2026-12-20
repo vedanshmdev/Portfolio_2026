@@ -78,7 +78,7 @@ export function RateLimiterDemo() {
   const available = Math.floor(tokens);
 
   return (
-    <div className="grid border border-border-strong bg-card md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div data-spotlight className="grid overflow-hidden rounded-2xl border border-border bg-card/60 transition-[border-color,box-shadow] duration-200 hover:border-accent/40 hover:glow-accent md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-5 border-b border-border p-5 sm:p-6 md:border-r md:border-b-0">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="font-medium">Token bucket</p>

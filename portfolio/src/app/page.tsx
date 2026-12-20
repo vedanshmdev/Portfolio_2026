@@ -6,6 +6,7 @@ import { AboutSection } from "@/components/sections/about-section";
 import { ContactCtaSection } from "@/components/sections/contact-cta-section";
 import { ExperienceSnapshotSection } from "@/components/sections/experience-snapshot-section";
 import { FeaturedProjectsSection } from "@/components/sections/featured-projects-section";
+import { GithubActivitySection } from "@/components/sections/github-activity-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { LatestArticlesSection } from "@/components/sections/latest-articles-section";
 import { features } from "@/data/features";
@@ -72,6 +73,7 @@ export default function HomePage() {
         <HeroSection />
         <FeaturedProjectsSection />
         <ExperienceSnapshotSection />
+        <GithubActivitySection number="03" />
         <AboutSection />
         {features.articles ? <LatestArticlesSection /> : null}
         <ContactCtaSection />

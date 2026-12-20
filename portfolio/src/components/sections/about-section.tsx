@@ -5,9 +5,9 @@ export function AboutSection() {
   const [lede, ...rest] = profile.about;
 
   return (
-    <DocSection id="about-heading" number="03" title="About">
+    <DocSection id="about-heading" number="04" title="About">
       <div className="grid lg:grid-cols-12 lg:gap-10">
-        <div className="max-w-3xl lg:col-span-9 lg:col-start-4">
+        <div className="max-w-3xl lg:col-span-9">
           <p className="text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-snug">
             {lede}
           </p>

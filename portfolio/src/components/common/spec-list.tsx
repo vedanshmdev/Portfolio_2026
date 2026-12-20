@@ -13,7 +13,7 @@ type SpecListProps = {
   labelWidth?: "sm" | "md";
 };
 
-/** A datasheet-style key/value table separated by hairline rules. */
+/** A key/value table separated by hairline rules, with mono labels. */
 export function SpecList({ items, className, labelWidth = "md" }: SpecListProps) {
   return (
     <dl
@@ -32,7 +32,9 @@ export function SpecList({ items, className, labelWidth = "md" }: SpecListProps)
               : "grid-cols-[7.5rem_minmax(0,1fr)]"
           )}
         >
-          <dt className="text-muted-foreground">{item.label}</dt>
+          <dt className="pt-0.5 font-mono text-[0.6875rem] tracking-wider text-muted-foreground uppercase">
+            {item.label}
+          </dt>
           <dd
             className={cn(
               "text-foreground",

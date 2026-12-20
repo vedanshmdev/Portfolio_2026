@@ -19,7 +19,7 @@ export function Footer() {
             {commitSha ? ` · ${commitSha}` : ""}
           </span>
           <span aria-hidden="true">·</span>
-          <span>Set in IBM Plex Sans and Mono</span>
+          <span>Set in Space Grotesk, Inter and JetBrains Mono</span>
           <span aria-hidden="true">·</span>
           <Link
             href={SOURCE_URL}

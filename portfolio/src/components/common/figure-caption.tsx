@@ -12,7 +12,7 @@ export function FigureCaption({ number, children, className }: FigureCaptionProp
     <figcaption
       className={cn("mt-3 text-[0.8125rem] text-muted-foreground", className)}
     >
-      <span className="font-mono text-foreground">Fig. {number}</span>
+      <span className="font-mono text-accent">Fig. {number}</span>
       <span aria-hidden="true"> — </span>
       {children}
     </figcaption>

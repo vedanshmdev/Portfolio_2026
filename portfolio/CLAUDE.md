@@ -12,7 +12,7 @@ Specs live in `docs/` (PROJECT, PRODUCT, ARCHITECTURE, DESIGN, DECISIONS, ROADMA
 - Tailwind CSS v4 (CSS-first config in `src/app/globals.css`, no tailwind.config), shadcn/ui `base-nova` style on **Base UI** (`@base-ui/react`, not Radix — use `render={<Link/>} nativeButton={false}` instead of `asChild`)
 - MDX via `@next/mdx` (`next.config.ts`), components mapped in `src/mdx-components.tsx`
 - `framer-motion` (via `FadeIn`), `next-themes` (class strategy, system default), `lucide-react`
-- Fonts: IBM Plex Sans (`font-sans`, everything incl. titles via `.text-title`) and IBM Plex Mono (`font-mono`, data: dates, figures, stacks, labels). No serif.
+- Fonts: Space Grotesk (`font-heading`, headings and `.text-title`), Inter (`font-sans`, body) and JetBrains Mono (`font-mono`, data: dates, figures, stacks, labels). No serif.
 - Deploy target: Vercel. Windows dev machine.
 
 Next.js 16 differs from older versions — check `node_modules/next/dist/docs/` before using unfamiliar APIs (see AGENTS.md).
@@ -75,9 +75,9 @@ Path aliases: `@/*` -> `src/*`, `@content/*` -> `content/*`.
 
 **Design**
 - Minimal, typography first, generous whitespace, subtle animation (150–250ms, no bounce/overshoot/big scaling), no gratuitous gradients, Lucide icons (socials are text links, no brand icons), mobile first.
-- **Design language: an engineering datasheet.** Paper and ink, hairline rules, numbered sections, spec tables, "Fig. N" captions. No cards, shadows, dot grids, pills, gradients or stat strips (these read as AI-template). Corners are near-square (radius tokens 2-8px).
-- Tokens are oklch CSS variables in `globals.css` (light + dark). Warm paper background, ink foreground, one signal-orange `accent` used only for marks (section squares, token meter, active-nav bar, link hover underline, focus ring), never for body text. `border-border` = hairlines, `border-rule` = solid section rules.
-- Building blocks: `DocSection` (numbered home section) = `SectionHeader` ("■ 01 Title" on a `border-rule`, optional intro + link) + content. `SpecList` for any key/value data (`mono` for data values). `FigureCaption` under every image/figure. `PageHeader` at the top of inner pages (title, description, optional mono meta line). `TimelineRow` for career/education. Utilities: `.text-title` (large medium-weight titles), `.link-underline` (hairline underline, orange on hover).
+- **Design language: tech / futuristic** (replaced the earlier "engineering datasheet" look on 2026-12-20; the pre-redesign state is saved at git ref `refs/checkpoints/pre-redesign`). Rounded panels (radius tokens 4-24px) with hairline borders that glow cyan on hover (`glow-accent`), a cyan glow behind the hero, `TerminalPanel` window chrome, "01." mono section numbers, ▹ bullets, cyan tech chips, `text-gradient` on a word or two of display text. Still no background grids (the owner rejected them).
+- Tokens are oklch CSS variables in `globals.css` (light + dark). Cool slate background (light) / dark navy #0F172A (dark), ink foreground, one signal-cyan `accent` (#22D3EE dark, cyan-600 light) used for links, marks, data highlights (section numbers, periods, key figures, stack chips, "Fig. N") and the primary button, never for paragraphs. `border-border` = hairlines, `border-rule` = solid section rules.
+- Building blocks: `DocSection` (numbered home section) = `SectionHeader` ("01. Title" with a hairline to the edge, optional intro + link) + content. `TerminalPanel` (rounded panel with a window bar, used for the hero specs). `SpecList` for any key/value data (`mono` for data values). `FigureCaption` under every image/figure. `PageHeader` at the top of inner pages (title, description, optional mono meta line). `TimelineRow` for career/education. Utilities: `.text-title` (large medium-weight titles), `.link-underline` (hairline underline, accent on hover).
 - Grid: 12 columns at `lg`; labels/dates/section titles take 3 columns, content takes 9 (`lg:col-start-4`). Project entries are 5 (specs) / 7 (figure). Keep this alignment when adding sections.
 - Accessibility is required: semantic HTML, visible focus, `aria-*`, reduced-motion support. `FadeIn` must always render the motion element (reduced motion is handled by `MotionProvider`); a `<noscript>` style in `layout.tsx` un-hides `[data-fade-in]` content without JS. Never branch on `useReducedMotion` to render a different element: it leaves the server-rendered `opacity:0` in place.
 - Widths: content `max-w-content` (72rem), prose `max-w-prose` (46rem).
@@ -90,11 +90,11 @@ Path aliases: `@/*` -> `src/*`, `@content/*` -> `content/*`.
 
 Removed: TinaCMS / `/admin` (conflicted with the static-content decision) and the X-feed code (`/api/tweets`, tweet ticker, "Recent on X" and "Current Focus" home sections). The X API is pay-per-use and the owner chose not to use it; X is only a social link. The files are in git history if ever needed.
 
-Built: home, `/experience` (with education), `/projects` + case studies for ctx-handover, RateLab, GitHubfolio, `/articles` ("Writing") + article pages with JSON-LD/OG metadata, theme toggle, mobile sheet nav, copy-email button, live IST clock, build revision in the footer.
+Built: home, `/experience` (with education), `/projects` + case studies for ctx-handover, RateLab, GitHubfolio, `/articles` ("Writing") + article pages with JSON-LD/OG metadata, theme toggle, mobile sheet nav, copy-email button, live IST clock, build revision in the footer, Ctrl/⌘+K `CommandPalette` (navbar), `ScrollProgress` bar (navbar), cursor spotlight (`SpotlightTracker` in the root layout + `data-spotlight` on a surface), `TypedText` hero line, OG/Twitter image (`src/app/opengraph-image.tsx`), home "03 Activity" section (`GithubActivitySection`, data from `src/lib/github.ts`: contribution calendar via github-contributions-api.jogruber.de + GitHub REST, fetched with `next.revalidate` 1h so `/` is ISR; optional `GITHUB_TOKEN`).
 
 Visual QA: screenshots via puppeteer-core with reduced motion and a slow scroll (so `whileInView` reveals fire), checked at 1440px (light + dark) and 390px for horizontal overflow.
 
-Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, search / command palette, reading progress, sitemap/robots, OG image, analytics, AI chat, guestbook, terminal mode.
+Planned in docs but **not built**: `/contact`, `/now`, notes, reading, uses, sitemap/robots, analytics, AI chat, guestbook, terminal mode.
 
 ## Known issues / gotchas
 

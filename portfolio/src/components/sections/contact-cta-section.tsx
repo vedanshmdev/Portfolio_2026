@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { CopyEmailButton } from "@/components/common/copy-email-button";
 import { DocSection } from "@/components/common/doc-section";
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { SpecList, type SpecItem } from "@/components/common/spec-list";
 import { features } from "@/data/features";
 import { profile } from "@/data/profile";
@@ -26,7 +27,9 @@ export function ContactCtaSection() {
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-1"
         >
-          <span className="link-underline">{handleOf(social.href)}</span>
+          <span className="link-underline">
+            <ScrambleLabel text={handleOf(social.href)} />
+          </span>
           <ArrowUpRightIcon
             className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
             aria-hidden="true"
@@ -52,7 +55,11 @@ export function ContactCtaSection() {
               href={`mailto:${profile.email}`}
               className="text-title text-gradient text-2xl break-all decoration-accent decoration-2 underline-offset-[0.2em] hover:underline sm:text-4xl"
             >
-              {profile.email}
+              <ScrambleLabel
+                text={profile.email}
+                wrap
+                overlayClassName="text-gradient"
+              />
             </Link>
             <CopyEmailButton email={profile.email} />
           </div>

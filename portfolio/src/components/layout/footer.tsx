@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/common/container";
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { profile } from "@/data/profile";
 import { buildDate, commitSha } from "@/lib/build-info";
 
@@ -27,7 +28,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="text-foreground link-underline"
           >
-            Source
+            <ScrambleLabel text="Source" />
           </Link>
         </p>
       </Container>

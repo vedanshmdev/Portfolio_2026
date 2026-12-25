@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Container } from "@/components/common/container";
 import { CommandPalette } from "@/components/common/command-palette";
 import { LocalTime } from "@/components/common/local-time";
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { ScrollProgress } from "@/components/common/scroll-progress";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -72,7 +73,7 @@ export function Navbar() {
                   : "text-muted-foreground"
               )}
             >
-              {item.label}
+              <ScrambleLabel text={item.label} />
             </Link>
           ))}
         </nav>
@@ -88,7 +89,7 @@ export function Navbar() {
             render={<Link href={profile.resumeUrl} />}
             nativeButton={false}
           >
-            Resume
+            <ScrambleLabel text="Resume" />
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>

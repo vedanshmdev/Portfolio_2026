@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProjectVisual } from "@/components/cards/project-visual";
 import { FigureCaption } from "@/components/common/figure-caption";
 import { ProjectLinks } from "@/components/common/project-links";
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { SpecList, type SpecItem } from "@/components/common/spec-list";
 import type { Project } from "@/types";
 
@@ -78,10 +79,10 @@ export function ProjectEntry({
                 href={caseStudyHref}
                 className="transition-colors duration-150 hover:text-accent"
               >
-                {project.name}
+                <ScrambleLabel text={project.name} scope="article" />
               </Link>
             ) : (
-              project.name
+              <ScrambleLabel text={project.name} scope="article" />
             )}
           </Heading>
         </div>

@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/common/fade-in";
 import { FigureCaption } from "@/components/common/figure-caption";
 import { LocalTime } from "@/components/common/local-time";
 import { RateLimiterDemo } from "@/components/common/rate-limiter-demo";
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { SpecList, type SpecItem } from "@/components/common/spec-list";
 import { TerminalPanel } from "@/components/common/terminal-panel";
 import { TypedText } from "@/components/common/typed-text";
@@ -63,7 +64,9 @@ export function HeroSection() {
           href={`/projects/${latest.slug}`}
           className="group inline-flex items-center gap-1.5"
         >
-          <span className="link-underline">{latest.name}</span>
+          <span className="link-underline">
+            <ScrambleLabel text={latest.name} />
+          </span>
           <span className="font-mono text-xs text-muted-foreground">
             {latest.period}
           </span>
@@ -111,7 +114,7 @@ export function HeroSection() {
                 nativeButton={false}
               >
                 <MailIcon aria-hidden="true" />
-                Email me
+                <ScrambleLabel text="Email me" />
               </Button>
               <Button
                 size="lg"
@@ -120,7 +123,7 @@ export function HeroSection() {
                 nativeButton={false}
               >
                 <DownloadIcon aria-hidden="true" />
-                Resume
+                <ScrambleLabel text="Resume" />
               </Button>
             </div>
           </FadeIn>

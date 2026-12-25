@@ -7,6 +7,7 @@ import { ProjectVisual } from "@/components/cards/project-visual";
 import { Container } from "@/components/common/container";
 import { FadeIn } from "@/components/common/fade-in";
 import { FigureCaption } from "@/components/common/figure-caption";
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { SectionHeader } from "@/components/common/section-header";
 import { SpecList, type SpecItem } from "@/components/common/spec-list";
 import { profile } from "@/data/profile";
@@ -59,7 +60,9 @@ function ExternalLink({ href, label }: { href: string; label: string }) {
       rel="noopener noreferrer"
       className="group inline-flex items-center gap-1"
     >
-      <span className="link-underline">{label}</span>
+      <span className="link-underline">
+        <ScrambleLabel text={label} />
+      </span>
       <ArrowUpRightIcon
         className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
         aria-hidden="true"
@@ -143,7 +146,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               href="/projects"
               className="transition-colors hover:text-foreground"
             >
-              ← Projects
+              <ScrambleLabel text="← Projects" />
             </Link>
             <span>Case study {caseNumber}</span>
           </div>
@@ -240,7 +243,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </span>
               <span className="flex items-center justify-between gap-6 lg:col-span-9">
                 <span className="text-title text-4xl decoration-accent decoration-2 underline-offset-[0.2em] group-hover:underline sm:text-5xl">
-                  {nextProject.name}
+                  <ScrambleLabel text={nextProject.name} />
                 </span>
                 <ArrowRightIcon
                   className="size-6 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-foreground"

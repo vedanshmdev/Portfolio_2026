@@ -1,6 +1,7 @@
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -20,7 +21,9 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           href={`/projects/${project.slug}`}
           className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-accent"
         >
-          <span className="link-underline">Case study</span>
+          <span className="link-underline">
+            <ScrambleLabel text="Case study" />
+          </span>
           <ArrowRightIcon
             className="size-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5"
             aria-hidden="true"
@@ -34,7 +37,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           rel="noopener noreferrer"
           className={externalLink}
         >
-          Source
+          <ScrambleLabel text="Source" />
           <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
         </Link>
       ) : null}
@@ -45,7 +48,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           rel="noopener noreferrer"
           className={externalLink}
         >
-          npm
+          <ScrambleLabel text="npm" />
           <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
         </Link>
       ) : null}
@@ -56,7 +59,7 @@ export function ProjectLinks({ project, className }: ProjectLinksProps) {
           rel="noopener noreferrer"
           className={externalLink}
         >
-          Live site
+          <ScrambleLabel text="Live site" />
           <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
         </Link>
       ) : null}

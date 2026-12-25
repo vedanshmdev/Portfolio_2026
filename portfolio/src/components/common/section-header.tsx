@@ -1,6 +1,7 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 
+import { ScrambleLabel } from "@/components/common/scramble-text";
 import { cn } from "@/lib/utils";
 
 type SectionHeaderProps = {
@@ -56,7 +57,9 @@ export function SectionHeader({
               href={href}
               className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent"
             >
-              <span className="link-underline">{linkLabel}</span>
+              <span className="link-underline">
+                <ScrambleLabel text={linkLabel} />
+              </span>
               <ArrowRightIcon
                 className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
